@@ -1,5 +1,7 @@
 ## What is Immigration Archive?
 
+*By Francesca He*
+
 First of all, TravelCrew is a kind of digital humanities project dedicated to studying the immigration and refugee entry patterns in the US. ANd the Department of Homeland Security (DHS) to analyze the changes in immigration patterns over time and the differences between these patterns across various states.
 
 Through data visualization, maps, and historical context, this project aims to help people better understand the complex immigration statistics. At the same time, we also explore which information the government data can reveal and which aspects of people's own experiences might have been overlooked. Besides that, immigration has played a significant role in the development of the US. However, the patterns of immigration are not static; they change with government policies, international events, and public health emergencies.
