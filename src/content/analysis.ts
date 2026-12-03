@@ -22,7 +22,7 @@ import introductionPhoto from '../assets/analysis/chapterblock/gavinimmigration.
 import admissionsMap from '../assets/analysis/chapterblock/USstatesmap.webp'
 import politicalPhoto from '../assets/analysis/chapterblock/texascapitol.webp'
 import administrationsPhoto from '../assets/analysis/chapterblock/USCISBaltimoreOffice.webp'
-import conclusionPhoto from '../assets/analysis/chapterblock/passportPLACEHOLDER.webp'
+import conclusionPhoto from '../assets/analysis/chapterblock/passports.jpg'
 
 export const chapters: Chapter[] = [
   {
@@ -31,7 +31,7 @@ export const chapters: Chapter[] = [
     summary: 'The project’s opening, the policy background behind the data, and a policy timeline.',
     caption: 'Gavin (second from left) and his family arriving in the US, almost a decade ago',
     // focus: Gavin's face, with the "welcome" sign just above it in the wide strip
-    image: { src: introductionPhoto, focus: '53% 41%' },
+    image: { src: introductionPhoto, focus: '53% 41%', credit: 'Photo: Ogie Torrecampo' },
     sourceDoc: '',
     body: introduction,
     cards: {
@@ -81,10 +81,9 @@ export const chapters: Chapter[] = [
     slug: 'conclusion',
     title: 'Conclusion',
     summary: 'What the evidence adds up to, and what the data leaves out.',
-    // placeholder photo until Gavin's shot of his family's passports
-    caption: 'A US passport, dollar bills and a smartphone',
-    // focus: the word "PASSPORT" on the cover, centred in the wide strip
-    image: { src: conclusionPhoto, focus: '50% 27%', credit: 'Photo: Dave Garcia / Pexels' },
+    caption: 'Three US passports, fanned out',
+    // focus: the word "PASSPORT" on the sharp front cover, upper right in the wide strip
+    image: { src: conclusionPhoto, focus: '50% 15%', credit: 'Photo: Gavin Torrecampo' },
     sourceDoc: '',
     body: conclusion,
   },
