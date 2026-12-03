@@ -75,20 +75,23 @@ export const visualizations: Visualization[] = [
     credit: 'Data: DHS Office of Homeland Security Statistics. Chart: Melvin Tam, Tableau Public.',
   },
   // Animated map (Analysis → Admissions by State). Replaces Jai's bar chart (Digital Method 5).
-  // Caption and description describe the map as published on Nov 24; update them after Kevin's
-  // changes (smaller circles, lower 48, title, starting year).
+  // Kevin's Dec 1 version: a dashboard set to Automatic, zoomed to the lower 48 with Alaska and
+  // Hawaii insets, no state filter. Caption and description describe it as published then. Still
+  // asked of Kevin: title typo and "arrivals", start on Obama 2013, one neutral colour, and inset
+  // circles on the main map's size scale. Below a ~800 px wide card (16:10 → under ~500 px tall),
+  // Tableau swaps in its phone layout for this dashboard.
   {
     id: 'refugee-arrivals-by-year-map',
     title: 'Refugee arrivals by state each year, FY2013–2024',
     kind: 'tableau',
     embedUrl:
-      'https://public.tableau.com/views/7_1_17944694183500/RefugeePopulationFlucuationbyState?:showVizHome=no&:embed=true',
-    link: 'https://public.tableau.com/app/profile/kevin.blake5347/viz/7_1_17944694183500/RefugeePopulationFlucuationbyState',
+      'https://public.tableau.com/views/MapRefugeeTotalsbyStateandYear2013-2024/Dashboard1?:showVizHome=no&:embed=true',
+    link: 'https://public.tableau.com/app/profile/kevin.blake5347/viz/MapRefugeeTotalsbyStateandYear2013-2024/Dashboard1',
     aspectRatio: '16 / 10',
     caption:
       'Each circle is one state’s refugee arrivals that year, colored by the administration in office. The circles shrink after 2017, are smallest around 2020–2021, and grow back to their largest by 2024. Use the arrows or the play button to step through the years.',
     description:
-      'Animated map of North America with one circle per US state, sized by that year’s refugee arrivals and colored by administration: dark blue for Obama (2013–2016), red for Trump (2017–2020) and teal for Biden (2021–2024). A page control steps through the years and a checklist filters the states. In 2013–2017 and 2023–2024 the circles are large enough to overlap across much of the country; from 2018 to 2022 they are much smaller, smallest in 2020–2021. Texas, for example, had 7,470 arrivals in 2013.',
+      'Animated map of the lower 48 states, with insets for Alaska and Hawaii, and one circle per state sized by that year’s refugee arrivals and colored by administration: dark blue for Obama (2013–2016), red for Trump (2017–2020) and teal for Biden (2021–2024). A page control steps through the years; the map opens on 2024. In the busiest years the circles in the East overlap; from 2018 to 2022 they are much smaller, smallest in 2020–2021. Texas, for example, had 7,470 arrivals in 2013 and 9,750 in 2024.',
     credit: 'Data: DHS Office of Homeland Security Statistics. Map: Kevin Blake, Tableau Public.',
   },
   // Research question ii (Analysis → Political Leaning). Not made yet.
