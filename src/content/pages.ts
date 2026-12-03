@@ -20,7 +20,7 @@ import heroPoster from '../assets/hero/DH101HeroV1-poster.jpg'
 export const hero: HeroConfig = {
   title: 'Immigration Archive',
   kicker: 'UCLA DH 101',
-  description: 'Short description of our project here',
+  description: 'How U.S. refugee admissions shifted across states and administrations',
   cta: 'Explore',
   // What the clip shows, in order (screen readers get this instead of the video).
   caption:
@@ -40,11 +40,6 @@ export const homePage: PageConfig = {
     'what-is-immigration-archive': {
       tone: 'sage',
       ruled: true,
-      figure: {
-        src: '',
-        alt: 'in-line image example',
-        caption: 'Placeholder image description',
-      },
     },
     // each numbered question becomes an ID card: ID.RQ.1, ID.RQ.2…
     'research-questions': { layout: 'id-cards', idLabel: 'ID.RQ.' },
