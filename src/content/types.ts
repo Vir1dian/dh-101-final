@@ -136,6 +136,12 @@ export type Visualization = {
    * Delete it once the dashboard is set to Automatic; it then fills its box like a single sheet.
    */
   fixedSize?: { width: number; height: number }
+  /**
+   * Only with `fixedSize`, for a dashboard much wider than any card that readers scroll sideways
+   * (e.g. a timeline): show it at full size in a box exactly as tall as the dashboard, with a
+   * scroll bar along the bottom, instead of shrinking the whole dashboard to fit the card.
+   */
+  scrollX?: boolean
   /** Shown under the chart: what it shows and why it matters. */
   caption: string
   /** Text alternative for screen readers: the key pattern in words. */

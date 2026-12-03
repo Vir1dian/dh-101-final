@@ -60,6 +60,8 @@ Don't edit the prose in the `.md` files directly until the lock, or the site and
 
    A Tableau **dashboard** follows its own Size setting. Best: its author sets Dashboard → Size to **Automatic**, and it fills its box like a sheet. If it stays at a fixed size, add that size to its entry, e.g. `fixedSize: { width: 1000, height: 800 }` (the numbers Tableau shows under Size). The site then shows the whole dashboard at that size, centred, and shrinks it to fit narrower cards. Without `fixedSize`, a fixed dashboard gets scroll bars in a small box and sits in the top-left corner of a big one.
 
+   A fixed dashboard that's much wider than any card and meant to be scrolled sideways, like a timeline, also gets `scrollX: true`. It then shows at full size in a box exactly as tall as the dashboard, and readers scroll it left and right.
+
 ## Team, bibliography, chapters
 
 - **Team member:** edit `src/content/team.ts`. For a photo, add a square image to `src/assets/team/`, import it at the top of the file and set `photo`.

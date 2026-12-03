@@ -16,6 +16,12 @@ const TABLEAU_TOOLBAR = 27
  */
 const TABLEAU_MIN_LAYOUT_WIDTH = 700
 
+/**
+ * Room for the horizontal scroll bar under a sideways-scrolling dashboard (`scrollX`).
+ * Chrome on Windows draws it 15–17 px tall; on Macs it overlays the content instead.
+ */
+const SCROLLBAR_ALLOWANCE = 18
+
 /** The element's rendered size, kept up to date as the window resizes. */
 function useSize<T extends HTMLElement>() {
   const ref = useRef<T>(null)
@@ -43,6 +49,7 @@ function useSize<T extends HTMLElement>() {
  */
 function layoutFor(viz: Visualization, box: { width: number; height: number }) {
   if (!box.width) return undefined
+  if (viz.fixedSize && viz.scrollX) return undefined // full size; the iframe scrolls sideways
   if (viz.fixedSize) {
     const width = viz.fixedSize.width
     const height = viz.fixedSize.height + (viz.kind === 'tableau' ? TABLEAU_TOOLBAR : 0)
@@ -70,10 +77,13 @@ export default function VizEmbed({ id }: { id: string }) {
 
   const descriptionId = `viz-${viz.id}-description`
   const fixed = viz.embedUrl && viz.kind !== 'image' ? viz.fixedSize : undefined
+  const sideways = Boolean(fixed && viz.scrollX)
   let frameStyle: CSSProperties = { aspectRatio: viz.aspectRatio ?? '16 / 9' }
   if (fixed) {
     const height = fixed.height + (viz.kind === 'tableau' ? TABLEAU_TOOLBAR : 0)
-    frameStyle = { aspectRatio: `${fixed.width} / ${height}`, maxWidth: `${fixed.width}px` }
+    frameStyle = sideways
+      ? { height: `${height + SCROLLBAR_ALLOWANCE}px` }
+      : { aspectRatio: `${fixed.width} / ${height}`, maxWidth: `${fixed.width}px` }
   }
 
   let media
@@ -109,7 +119,7 @@ export default function VizEmbed({ id }: { id: string }) {
 
   return (
     <figure className="viz">
-      <div ref={frameRef} className={fixed ? 'viz__frame viz__frame--fixed' : 'viz__frame'} style={frameStyle}>
+      <div ref={frameRef} className={fixed && !sideways ? 'viz__frame viz__frame--fixed' : 'viz__frame'} style={frameStyle}>
         {media}
       </div>
       <figcaption className="viz__caption">

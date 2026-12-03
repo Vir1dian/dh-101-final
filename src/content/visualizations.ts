@@ -25,14 +25,22 @@ export const visualizations: Visualization[] = [
     credit: 'Data: DHS Office of Homeland Security Statistics. Map: Gavin Torrecampo, Tableau Public.',
   },
   // Digital Method 2 (Analysis → Introduction)
+  // Jai's Tableau timeline (Dec 2): a dashboard fixed at 7000 × 800 that readers scroll sideways.
+  // He plans to replace it with a TimelineJS version; then set `kind: 'iframe'`, swap in its
+  // URLs, and delete `fixedSize` and `scrollX`.
   {
     id: 'policy-timeline',
-    title: 'Timeline of immigration legislation and policies, 2013–2024',
-    kind: 'iframe',
-    embedUrl: '',
-    caption: 'Placeholder: legislation and policies lined up with the years in our data.',
-    description: 'Placeholder: list the main events the timeline shows.',
-    credit: 'Travel Crew.',
+    title: 'Timeline of U.S. refugee and asylum policy',
+    kind: 'tableau',
+    embedUrl: 'https://public.tableau.com/views/TimelineDH1011/Dashboard1?:showVizHome=no&:embed=true',
+    link: 'https://public.tableau.com/app/profile/jai.binning/viz/TimelineDH1011/Dashboard1',
+    fixedSize: { width: 7000, height: 800 },
+    scrollX: true,
+    caption:
+      '38 policy events tied to our research questions: refugee ceilings, travel bans, state resettlement decisions, COVID-era border policy and the Biden administration’s reversals. Scroll sideways to move through the years, and hover over a dot for the full description and its source.',
+    description:
+      'Horizontal timeline of 38 events on stems that alternate above and below one line, each labeled with its date and a short title. Within days of January 2017 the first travel ban suspended refugee admissions for 120 days, and the refugee ceiling then fell each fall: 45,000 for FY2018, 30,000 for FY2019, 18,000 for FY2020 and 15,000 for FY2021. Title 42 runs from March 2020 to May 2023. After 2021 the events turn to reversals and new pathways, including a FY2022 ceiling of 125,000 and parole programs for Venezuelans, Cubans, Haitians and Nicaraguans.',
+    credit: 'Sources: listed in each event’s tooltip. Timeline: Jai Binning, Tableau Public.',
   },
   // Digital Method 3 (Analysis → Administrations and COVID-19)
   {
