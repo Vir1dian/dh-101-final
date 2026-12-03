@@ -94,14 +94,21 @@ export const visualizations: Visualization[] = [
       'Animated map of the lower 48 states, with insets for Alaska and Hawaii, and one circle per state sized by that year’s refugee arrivals and colored by administration: dark blue for Obama (2013–2016), red for Trump (2017–2020) and teal for Biden (2021–2024). A page control steps through the years; the map opens on 2024. In the busiest years the circles in the East overlap; from 2018 to 2022 they are much smaller, smallest in 2020–2021. Texas, for example, had 7,470 arrivals in 2013 and 9,750 in 2024.',
     credit: 'Data: DHS Office of Homeland Security Statistics. Map: Kevin Blake, Tableau Public.',
   },
-  // Research question ii (Analysis → Political Leaning). Not made yet.
+  // Research question 2 (Analysis → Political Leaning). Kevin's chart, published Dec 3: a single
+  // worksheet, so it fills its box at any width. Its measure is "New Arrivals Per Million"; check
+  // with Kevin whether that's refugee arrivals or lawful-permanent-resident new arrivals, and update
+  // the caption and description if he switches it.
   {
     id: 'admissions-vs-partisan-lean',
-    title: 'State admissions vs. political leaning, 2013–2022',
+    title: 'New arrivals per million residents, Democratic- vs Republican-leaning states, 2013–2024',
     kind: 'tableau',
-    embedUrl: '',
-    caption: 'Placeholder: what the chart shows and why it matters for research question ii.',
-    description: 'Placeholder: describe the relationship the chart shows.',
-    credit: 'Data: DHS Office of Homeland Security Statistics. Chart: Travel Crew.',
+    embedUrl: 'https://public.tableau.com/views/Book1_17951976682050/Sheet1?:showVizHome=no&:embed=true',
+    link: 'https://public.tableau.com/app/profile/kevin.blake5347/viz/Book1_17951976682050/Sheet1',
+    aspectRatio: '16 / 10',
+    caption:
+      'Each line is one state: blue for four Democratic-leaning states (California, Illinois, New Jersey, New York), red for four Republican-leaning states (Florida, Ohio, Pennsylvania, Texas). Every line falls sharply in 2020–2021 and recovers in 2022–2024. The Democratic-leaning states mostly sit higher, though Florida and Texas run above Illinois.',
+    description:
+      'Line chart of new arrivals per million residents from 2013 to 2024, one line per state, labeled at the right end. Blue lines, from highest: New York (peaking at 5,121 in 2016), New Jersey, California, Illinois. Red lines, from highest: Florida (2,495 in 2016), Texas (1,940 in 2016), Pennsylvania, Ohio. Most lines peak in 2016 or 2017, all eight drop to their lows in 2020–2021, and all rebound in 2022–2024.',
+    credit: 'Data: DHS Office of Homeland Security Statistics. Chart: Kevin Blake, Tableau Public.',
   },
 ]
