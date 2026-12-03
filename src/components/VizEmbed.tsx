@@ -22,11 +22,8 @@ const TABLEAU_MIN_LAYOUT_WIDTH = 700
  */
 const TABLEAU_PHONE_HEIGHT = 520
 
-/** A sideways-scrolling dashboard (`scrollX`) is shrunk to fit the window, but never below this. */
+/** A sideways-scrolling dashboard (`scrollX`) is shrunk to fit the height cap, but never below this. */
 const SIDEWAYS_MIN_SCALE = 0.7
-
-/** Space kept above and below a sideways dashboard that's been shrunk to fit the window. */
-const SIDEWAYS_GAP = 16
 
 /** Room for the scroll bar under a sideways dashboard (VizEmbed.css draws it 14 px tall). */
 const SIDEWAYS_SCROLLBAR = 16
@@ -52,25 +49,10 @@ function useSize<T extends HTMLElement>() {
   return [ref, size] as const
 }
 
-/**
- * Height of the window under the sticky nav bar, kept up to date as the window resizes.
- * Uses the page's own height rather than window.innerHeight, which on phones changes every
- * time the address bar slides in or out.
- */
-function useRoomUnderNav() {
-  const [room, setRoom] = useState(() => document.documentElement.clientHeight)
-
-  useLayoutEffect(() => {
-    const update = () => {
-      const nav = document.querySelector('.navbar')
-      setRoom(document.documentElement.clientHeight - (nav ? nav.getBoundingClientRect().height : 0))
-    }
-    update()
-    window.addEventListener('resize', update)
-    return () => window.removeEventListener('resize', update)
-  }, [])
-
-  return room
+/** Width ÷ height of a CSS aspect ratio such as '16 / 10' or '1000 / 827'. */
+function ratioOf(aspectRatio: string) {
+  const [width, height = 1] = aspectRatio.split('/').map((part) => Number(part))
+  return width / height
 }
 
 /**
@@ -93,9 +75,10 @@ function layoutFor(viz: Visualization, box: { width: number; height: number }) {
 
 /**
  * A fixed-size dashboard far wider than the page, like a timeline (`scrollX`). It's laid out at
- * full size and shrunk, if need be, so its whole height fits in the window under the nav bar.
- * The site scrolls it sideways with a scroll bar it draws itself: Tableau's own would sit inside
- * its frame, where the site can't style it, and some browsers draw it almost invisible.
+ * full size and shrunk, if need be, to the height cap every embed shares (`--viz-max-height` in
+ * VizEmbed.css). The site scrolls it sideways with a scroll bar it draws itself: Tableau's own
+ * would sit inside its frame, where the site can't style it, and some browsers draw it almost
+ * invisible.
  */
 function SidewaysEmbed({
   viz,
@@ -108,8 +91,9 @@ function SidewaysEmbed({
   height: number
   descriptionId: string
 }) {
-  const room = useRoomUnderNav()
-  const fit = (room - 2 * SIDEWAYS_GAP - SIDEWAYS_SCROLLBAR) / height
+  // The cap in pixels, read off an invisible element as tall as --viz-max-height.
+  const [capRef, cap] = useSize<HTMLDivElement>()
+  const fit = (cap.height - SIDEWAYS_SCROLLBAR) / height
   const scale = Math.min(1, Math.max(SIDEWAYS_MIN_SCALE, fit))
   const scrollerRef = useRef<HTMLDivElement>(null)
   const shownScale = useRef(scale)
@@ -126,6 +110,7 @@ function SidewaysEmbed({
 
   return (
     <div className="viz__frame">
+      <div ref={capRef} className="viz__height-cap" aria-hidden="true" />
       <div
         ref={scrollerRef}
         className="viz__scroller"
@@ -180,9 +165,14 @@ export default function VizEmbed({ id }: { id: string }) {
       <SidewaysEmbed viz={viz} width={fixed.width} height={fixed.height + toolbar} descriptionId={descriptionId} />
     )
   } else {
-    const frameStyle: CSSProperties = fixed
-      ? { aspectRatio: `${fixed.width} / ${fixed.height + toolbar}`, maxWidth: `${fixed.width}px` }
-      : { aspectRatio: viz.aspectRatio ?? '16 / 9' }
+    // The frame keeps its shape. Where the card's full width would make it taller than the cap,
+    // it narrows instead (and CSS centres it); a fixed-size dashboard never grows past its size.
+    const shape = fixed ? `${fixed.width} / ${fixed.height + toolbar}` : (viz.aspectRatio ?? '16 / 9')
+    const widest = fixed ? `${fixed.width}px` : '100%'
+    const frameStyle: CSSProperties = {
+      aspectRatio: shape,
+      maxWidth: `min(${widest}, var(--viz-max-height) * ${ratioOf(shape)})`,
+    }
 
     let media
     if (viz.kind === 'image' && viz.image) {
@@ -223,7 +213,7 @@ export default function VizEmbed({ id }: { id: string }) {
     }
 
     frame = (
-      <div ref={frameRef} className={fixed ? 'viz__frame viz__frame--fixed' : 'viz__frame'} style={frameStyle}>
+      <div ref={frameRef} className="viz__frame" style={frameStyle}>
         {media}
       </div>
     )

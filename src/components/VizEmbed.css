@@ -1,4 +1,9 @@
 .viz {
+  /* The tallest any embed gets: 80% of the window, so the whole chart fits on screen with room
+     to spare, but never under 520 px, where Tableau would swap in a dashboard's phone layout.
+     Embeds keep their shape, so on short screens they narrow and sit centred in the card. */
+  --viz-max-height: max(80svh, 520px);
+
   display: flex;
   flex-direction: column;
   gap: var(--card-gap);
@@ -7,6 +12,7 @@
 .viz__frame {
   position: relative;
   width: 100%;
+  margin-inline: auto;
   overflow: hidden;
   border-radius: calc(var(--radius) / 2);
   background: color-mix(in srgb, currentColor 6%, transparent);
@@ -22,12 +28,6 @@
 
 .viz__frame img {
   object-fit: contain;
-}
-
-/* A Tableau dashboard with a fixed size (`fixedSize`): its own shape, never wider than that
-   size, centred in the card. */
-.viz__frame--fixed {
-  margin-inline: auto;
 }
 
 /* Laid out at a set size and shrunk to fit the box (see layoutFor in VizEmbed.tsx). */
@@ -51,6 +51,15 @@
 
 .viz__sizer {
   position: relative;
+}
+
+/* An invisible stick as tall as --viz-max-height, so SidewaysEmbed can read the cap in pixels. */
+.viz__height-cap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: var(--viz-max-height);
+  visibility: hidden;
 }
 
 .viz__scroller::-webkit-scrollbar {

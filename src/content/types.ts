@@ -127,7 +127,11 @@ export type Visualization = {
   link?: string
   /** For kind 'image': a path inside /public, e.g. '/images/chart.png'. */
   image?: string
-  /** CSS aspect ratio of the embed, e.g. '16 / 9' (default) or '4 / 3'. Ignored while `fixedSize` is set. */
+  /**
+   * CSS aspect ratio of the embed, e.g. '16 / 9' (default) or '4 / 3'. Ignored while `fixedSize` is
+   * set. Every embed keeps its shape and is never taller than 80% of the window, so on short
+   * screens it narrows and sits centred in the card.
+   */
   aspectRatio?: string
   /**
    * Only for a Tableau dashboard left at a fixed size (Tableau: Dashboard → Size → Fixed size):
@@ -138,9 +142,9 @@ export type Visualization = {
   fixedSize?: { width: number; height: number }
   /**
    * Only with `fixedSize`, for a dashboard much wider than any card that readers scroll sideways
-   * (e.g. a timeline): show its full height, shrunk if need be to fit the window under the nav
-   * bar (never below 70%), with the site's own scroll bar along the bottom, instead of shrinking
-   * the whole dashboard to fit the card.
+   * (e.g. a timeline): show its full height, shrunk if need be to the height cap every embed
+   * shares (80% of the window; never below 70%), with the site's own scroll bar along the bottom,
+   * instead of shrinking the whole dashboard to fit the card.
    */
   scrollX?: boolean
   /**
