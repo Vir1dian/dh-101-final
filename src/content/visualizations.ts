@@ -36,6 +36,8 @@ export const visualizations: Visualization[] = [
     link: 'https://public.tableau.com/app/profile/jai.binning/viz/TimelineDH1011/Dashboard1',
     fixedSize: { width: 7000, height: 800 },
     scrollX: true,
+    // Opens just before 2012 (x ≈ 5240 of 7000), where most events are; 1980–2011 is to the left.
+    scrollXStart: 5200,
     caption:
       '38 policy events tied to our research questions: refugee ceilings, travel bans, state resettlement decisions, COVID-era border policy and the Biden administration’s reversals. Scroll sideways to move through the years, and hover over a dot for the full description and its source.',
     description:

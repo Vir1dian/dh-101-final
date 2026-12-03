@@ -138,10 +138,16 @@ export type Visualization = {
   fixedSize?: { width: number; height: number }
   /**
    * Only with `fixedSize`, for a dashboard much wider than any card that readers scroll sideways
-   * (e.g. a timeline): show it at full size in a box exactly as tall as the dashboard, with a
-   * scroll bar along the bottom, instead of shrinking the whole dashboard to fit the card.
+   * (e.g. a timeline): show its full height, shrunk if need be to fit the window under the nav
+   * bar (never below 70%), with the site's own scroll bar along the bottom, instead of shrinking
+   * the whole dashboard to fit the card.
    */
   scrollX?: boolean
+  /**
+   * Only with `scrollX`: where the dashboard opens, in the dashboard's own pixels from its left
+   * edge (as Tableau measures it, before any shrinking). Default 0, the left edge.
+   */
+  scrollXStart?: number
   /** Shown under the chart: what it shows and why it matters. */
   caption: string
   /** Text alternative for screen readers: the key pattern in words. */

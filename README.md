@@ -60,7 +60,9 @@ Don't edit the prose in the `.md` files directly until the lock, or the site and
 
    A Tableau **dashboard** follows its own Size setting. Best: its author sets Dashboard → Size to **Automatic**, and it fills its box like a sheet. If it stays at a fixed size, add that size to its entry, e.g. `fixedSize: { width: 1000, height: 800 }` (the numbers Tableau shows under Size). The site then shows the whole dashboard at that size, centred, and shrinks it to fit narrower cards. Without `fixedSize`, a fixed dashboard gets scroll bars in a small box and sits in the top-left corner of a big one.
 
-   A fixed dashboard that's much wider than any card and meant to be scrolled sideways, like a timeline, also gets `scrollX: true`. It then shows at full size in a box exactly as tall as the dashboard, and readers scroll it left and right.
+   A fixed dashboard that's much wider than any card and meant to be scrolled sideways, like a timeline, also gets `scrollX: true`. Its whole height then shows in the card, shrunk if need be to fit the reader's window under the nav bar (never below 70%), and readers scroll it left and right with the site's own scroll bar. `scrollXStart` sets where it opens, in the dashboard's own pixels from its left edge: `scrollXStart: 5200` opens Jai's timeline just before 2012.
+
+   Tableau frames don't show scroll bars of their own: at 125% or 150% display scaling they'd only ever reveal a pixel of rounding, and once there they never left. The exception is a frame under 520 px tall, where Tableau switches a dashboard to its phone layout, which is taller than the frame and has to scroll.
 
 ## Team, bibliography, chapters
 

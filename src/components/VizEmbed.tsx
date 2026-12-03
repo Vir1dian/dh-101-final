@@ -17,10 +17,19 @@ const TABLEAU_TOOLBAR = 27
 const TABLEAU_MIN_LAYOUT_WIDTH = 700
 
 /**
- * Room for the horizontal scroll bar under a sideways-scrolling dashboard (`scrollX`).
- * Chrome on Windows draws it 15–17 px tall; on Macs it overlays the content instead.
+ * In a frame shorter than this, Tableau swaps a dashboard for its phone layout, which runs taller
+ * than the frame and has to scroll. Taller frames never need to (see `scrolling` below).
  */
-const SCROLLBAR_ALLOWANCE = 18
+const TABLEAU_PHONE_HEIGHT = 520
+
+/** A sideways-scrolling dashboard (`scrollX`) is shrunk to fit the window, but never below this. */
+const SIDEWAYS_MIN_SCALE = 0.7
+
+/** Space kept above and below a sideways dashboard that's been shrunk to fit the window. */
+const SIDEWAYS_GAP = 16
+
+/** Room for the scroll bar under a sideways dashboard (VizEmbed.css draws it 14 px tall). */
+const SIDEWAYS_SCROLLBAR = 16
 
 /** The element's rendered size, kept up to date as the window resizes. */
 function useSize<T extends HTMLElement>() {
@@ -44,12 +53,32 @@ function useSize<T extends HTMLElement>() {
 }
 
 /**
+ * Height of the window under the sticky nav bar, kept up to date as the window resizes.
+ * Uses the page's own height rather than window.innerHeight, which on phones changes every
+ * time the address bar slides in or out.
+ */
+function useRoomUnderNav() {
+  const [room, setRoom] = useState(() => document.documentElement.clientHeight)
+
+  useLayoutEffect(() => {
+    const update = () => {
+      const nav = document.querySelector('.navbar')
+      setRoom(document.documentElement.clientHeight - (nav ? nav.getBoundingClientRect().height : 0))
+    }
+    update()
+    window.addEventListener('resize', update)
+    return () => window.removeEventListener('resize', update)
+  }, [])
+
+  return room
+}
+
+/**
  * The size an iframe is laid out at, and how much it's shrunk to fit its box.
  * Undefined means it simply fills the box.
  */
 function layoutFor(viz: Visualization, box: { width: number; height: number }) {
   if (!box.width) return undefined
-  if (viz.fixedSize && viz.scrollX) return undefined // full size; the iframe scrolls sideways
   if (viz.fixedSize) {
     const width = viz.fixedSize.width
     const height = viz.fixedSize.height + (viz.kind === 'tableau' ? TABLEAU_TOOLBAR : 0)
@@ -60,6 +89,72 @@ function layoutFor(viz: Visualization, box: { width: number; height: number }) {
     return { width: TABLEAU_MIN_LAYOUT_WIDTH, height: box.height / scale, scale }
   }
   return undefined
+}
+
+/**
+ * A fixed-size dashboard far wider than the page, like a timeline (`scrollX`). It's laid out at
+ * full size and shrunk, if need be, so its whole height fits in the window under the nav bar.
+ * The site scrolls it sideways with a scroll bar it draws itself: Tableau's own would sit inside
+ * its frame, where the site can't style it, and some browsers draw it almost invisible.
+ */
+function SidewaysEmbed({
+  viz,
+  width,
+  height,
+  descriptionId,
+}: {
+  viz: Visualization
+  width: number
+  height: number
+  descriptionId: string
+}) {
+  const room = useRoomUnderNav()
+  const fit = (room - 2 * SIDEWAYS_GAP - SIDEWAYS_SCROLLBAR) / height
+  const scale = Math.min(1, Math.max(SIDEWAYS_MIN_SCALE, fit))
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  const shownScale = useRef(scale)
+  /** Where the reader has scrolled to, in the dashboard's own pixels; starts at `scrollXStart`. */
+  const position = useRef(viz.scrollXStart ?? 0)
+
+  // Show that spot again whenever the scale changes (and at the start).
+  useLayoutEffect(() => {
+    const scroller = scrollerRef.current
+    if (!scroller) return
+    scroller.scrollLeft = position.current * scale
+    shownScale.current = scale
+  }, [scale])
+
+  return (
+    <div className="viz__frame">
+      <div
+        ref={scrollerRef}
+        className="viz__scroller"
+        tabIndex={0}
+        role="region"
+        aria-label={`${viz.title} (scrolls sideways)`}
+        onScroll={(event) => {
+          position.current = event.currentTarget.scrollLeft / shownScale.current
+        }}
+      >
+        <div className="viz__sizer" style={{ width: `${width * scale}px`, height: `${height * scale}px` }}>
+          <iframe
+            src={viz.embedUrl}
+            title={viz.title}
+            loading="lazy"
+            allowFullScreen
+            aria-describedby={descriptionId}
+            scrolling="no"
+            className="viz__scaled"
+            style={{
+              width: `${width}px`,
+              height: `${height}px`,
+              transform: scale < 1 ? `scale(${scale})` : undefined,
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  )
 }
 
 /** A chart / map / embed from content/visualizations.ts, with caption and credit. */
@@ -77,51 +172,66 @@ export default function VizEmbed({ id }: { id: string }) {
 
   const descriptionId = `viz-${viz.id}-description`
   const fixed = viz.embedUrl && viz.kind !== 'image' ? viz.fixedSize : undefined
-  const sideways = Boolean(fixed && viz.scrollX)
-  let frameStyle: CSSProperties = { aspectRatio: viz.aspectRatio ?? '16 / 9' }
-  if (fixed) {
-    const height = fixed.height + (viz.kind === 'tableau' ? TABLEAU_TOOLBAR : 0)
-    frameStyle = sideways
-      ? { height: `${height + SCROLLBAR_ALLOWANCE}px` }
-      : { aspectRatio: `${fixed.width} / ${height}`, maxWidth: `${fixed.width}px` }
-  }
+  const toolbar = viz.kind === 'tableau' ? TABLEAU_TOOLBAR : 0
 
-  let media
-  if (viz.kind === 'image' && viz.image) {
-    media = <img src={withBase(viz.image)} alt={viz.description} loading="lazy" />
-  } else if (viz.embedUrl) {
-    const layout = layoutFor(viz, frameSize)
-    media = (
-      <iframe
-        src={viz.embedUrl}
-        title={viz.title}
-        loading="lazy"
-        allowFullScreen
-        aria-describedby={descriptionId}
-        className={layout ? 'viz__scaled' : undefined}
-        style={
-          layout && {
-            width: `${layout.width}px`,
-            height: `${layout.height}px`,
-            transform: layout.scale < 1 ? `scale(${layout.scale})` : undefined,
-          }
-        }
-      />
+  let frame
+  if (fixed && viz.scrollX) {
+    frame = (
+      <SidewaysEmbed viz={viz} width={fixed.width} height={fixed.height + toolbar} descriptionId={descriptionId} />
     )
   } else {
-    media = (
-      <div className="viz__placeholder">
-        <span className="viz__placeholder-label">Visualization placeholder</span>
-        <span>{viz.title}</span>
+    const frameStyle: CSSProperties = fixed
+      ? { aspectRatio: `${fixed.width} / ${fixed.height + toolbar}`, maxWidth: `${fixed.width}px` }
+      : { aspectRatio: viz.aspectRatio ?? '16 / 9' }
+
+    let media
+    if (viz.kind === 'image' && viz.image) {
+      media = <img src={withBase(viz.image)} alt={viz.description} loading="lazy" />
+    } else if (viz.embedUrl) {
+      const layout = layoutFor(viz, frameSize)
+      // Tableau sizes itself to its frame, rounding up when the frame comes out a fraction of a
+      // pixel (common at 125% or 150% display scaling). Scroll bars then appear to reveal that
+      // last pixel, take room from Tableau, and keep it overflowing, so they never go away.
+      // A frame tall enough for the full layout never needs to scroll, so it's told not to;
+      // a shorter one gets Tableau's phone layout, which does.
+      const frameHeight = layout ? layout.height : frameSize.height
+      media = (
+        <iframe
+          src={viz.embedUrl}
+          title={viz.title}
+          loading="lazy"
+          allowFullScreen
+          aria-describedby={descriptionId}
+          scrolling={viz.kind === 'tableau' ? (frameHeight >= TABLEAU_PHONE_HEIGHT ? 'no' : 'auto') : undefined}
+          className={layout ? 'viz__scaled' : undefined}
+          style={
+            layout && {
+              width: `${layout.width}px`,
+              height: `${layout.height}px`,
+              transform: layout.scale < 1 ? `scale(${layout.scale})` : undefined,
+            }
+          }
+        />
+      )
+    } else {
+      media = (
+        <div className="viz__placeholder">
+          <span className="viz__placeholder-label">Visualization placeholder</span>
+          <span>{viz.title}</span>
+        </div>
+      )
+    }
+
+    frame = (
+      <div ref={frameRef} className={fixed ? 'viz__frame viz__frame--fixed' : 'viz__frame'} style={frameStyle}>
+        {media}
       </div>
     )
   }
 
   return (
     <figure className="viz">
-      <div ref={frameRef} className={fixed && !sideways ? 'viz__frame viz__frame--fixed' : 'viz__frame'} style={frameStyle}>
-        {media}
-      </div>
+      {frame}
       <figcaption className="viz__caption">
         <span className="viz__title">{viz.title}.</span> {viz.caption}
         <span className="viz__credit">

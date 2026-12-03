@@ -35,6 +35,49 @@
   transform-origin: 0 0;
 }
 
+/* A dashboard far wider than the page (`scrollX`, e.g. a timeline), scrolled sideways inside its
+   card. The scroll bar is drawn here, dark on light, so it shows on every system: Macs otherwise
+   hide scroll bars until something scrolls, and Tableau's own thumb blended into its track. */
+.viz__scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: inherit;
+}
+
+.viz__scroller:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.viz__sizer {
+  position: relative;
+}
+
+.viz__scroller::-webkit-scrollbar {
+  height: 14px;
+}
+
+.viz__scroller::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.viz__scroller::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 7px;
+  background: var(--ink) padding-box;
+}
+
+.viz__scroller::-webkit-scrollbar-thumb:hover {
+  background-color: var(--id-slate);
+}
+
+/* Firefox has no ::-webkit-scrollbar; it takes the colours instead */
+@supports not selector(::-webkit-scrollbar) {
+  .viz__scroller {
+    scrollbar-color: var(--ink) color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+}
+
 .viz__placeholder {
   position: absolute;
   inset: 0;
