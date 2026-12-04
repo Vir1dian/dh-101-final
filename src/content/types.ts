@@ -128,11 +128,17 @@ export type Visualization = {
   /** For kind 'image': a path inside /public, e.g. '/images/chart.png'. */
   image?: string
   /**
-   * CSS aspect ratio of the embed, e.g. '16 / 9' (default) or '4 / 3'. Ignored while `fixedSize` is
-   * set. Every embed keeps its shape and is never taller than 80% of the window, so on short
-   * screens it narrows and sits centred in the card.
+   * CSS aspect ratio of the embed, e.g. '16 / 9' (default) or '4 / 3'. Ignored while `fixedSize` or
+   * `height` is set. Every embed keeps its shape and is never taller than 80% of the window, so on
+   * short screens it narrows and sits centred in the card.
    */
   aspectRatio?: string
+  /**
+   * For an embed that arranges itself to fit any frame, like a TimelineJS timeline: the frame's
+   * height in px, e.g. 650. The frame then fills the card's width at that height instead of
+   * keeping `aspectRatio`, and is still never taller than 80% of the window.
+   */
+  height?: number
   /**
    * Only for a Tableau dashboard left at a fixed size (Tableau: Dashboard → Size → Fixed size):
    * the size Tableau shows there, e.g. { width: 1000, height: 800 }. The site then shows the whole

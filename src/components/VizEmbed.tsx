@@ -167,12 +167,17 @@ export default function VizEmbed({ id }: { id: string }) {
   } else {
     // The frame keeps its shape. Where the card's full width would make it taller than the cap,
     // it narrows instead (and CSS centres it); a fixed-size dashboard never grows past its size.
+    // An embed that fits itself to any frame (`height`, e.g. TimelineJS) has no shape to keep:
+    // it fills the card's width at that height, capped like every other embed.
     const shape = fixed ? `${fixed.width} / ${fixed.height + toolbar}` : (viz.aspectRatio ?? '16 / 9')
     const widest = fixed ? `${fixed.width}px` : '100%'
-    const frameStyle: CSSProperties = {
-      aspectRatio: shape,
-      maxWidth: `min(${widest}, var(--viz-max-height) * ${ratioOf(shape)})`,
-    }
+    const frameStyle: CSSProperties =
+      viz.height && !fixed
+        ? { height: `min(${viz.height}px, var(--viz-max-height))` }
+        : {
+            aspectRatio: shape,
+            maxWidth: `min(${widest}, var(--viz-max-height) * ${ratioOf(shape)})`,
+          }
 
     let media
     if (viz.kind === 'image' && viz.image) {

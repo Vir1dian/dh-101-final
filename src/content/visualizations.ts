@@ -25,24 +25,24 @@ export const visualizations: Visualization[] = [
     credit: 'Data: DHS Office of Homeland Security Statistics. Map: Gavin Torrecampo, Tableau Public.',
   },
   // Digital Method 2 (Analysis → Introduction)
-  // Jai's Tableau timeline (Dec 2): a dashboard fixed at 7000 × 800 that readers scroll sideways.
-  // He plans to replace it with a TimelineJS version; then set `kind: 'iframe'`, swap in its
-  // URLs, and delete `fixedSize` and `scrollX`.
+  // Jai's TimelineJS timeline (Dec 4), replacing his Tableau dashboard. Its events come from his
+  // published Google Sheet, so his edits there show up here without a site change. The URL is the
+  // `src` from Knight Lab's embed code with `height=650` changed to `height=100%25`, so the
+  // timeline fills the frame; `height: 650` sets the frame instead.
   {
     id: 'policy-timeline',
-    title: 'Timeline of U.S. refugee and asylum policy',
-    kind: 'tableau',
-    embedUrl: 'https://public.tableau.com/views/TimelineDH1011/Dashboard1?:showVizHome=no&:embed=true',
-    link: 'https://public.tableau.com/app/profile/jai.binning/viz/TimelineDH1011/Dashboard1',
-    fixedSize: { width: 7000, height: 800 },
-    scrollX: true,
-    // Opens just before 2012 (x ≈ 5240 of 7000), where most events are; 1980–2011 is to the left.
-    scrollXStart: 5200,
+    title: 'Timeline of U.S. immigration and refugee policy, 1980–2023',
+    kind: 'iframe',
+    embedUrl:
+      'https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vQPJePqLf162NhBI_yJlATm815LMAoMLBB0t4JuTXz2X_6Z96ms4BDeezRFPo8HTptt_vVC0wTjqGou&font=Default&lang=en&initial_zoom=2&width=100%25&height=100%25',
+    // The same page on its own, filling the reader's window.
+    link: 'https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vQPJePqLf162NhBI_yJlATm815LMAoMLBB0t4JuTXz2X_6Z96ms4BDeezRFPo8HTptt_vVC0wTjqGou&font=Default&lang=en&initial_zoom=2&width=100%25&height=100%25',
+    height: 650,
     caption:
-      '38 policy events tied to our research questions: refugee ceilings, travel bans, state resettlement decisions, COVID-era border policy and the Biden administration’s reversals. Scroll sideways to move through the years, and hover over a dot for the full description and its source.',
+      '54 events from 1980 to 2023, most of them from 2017 on: refugee ceilings, travel bans, state resettlement decisions, COVID-era border policy and the Biden administration’s reversals. Move through the slides with the arrows or by clicking an event in the strip along the bottom; each slide names its sources.',
     description:
-      'Horizontal timeline of 38 events on stems that alternate above and below one line, each labeled with its date and a short title. Within days of January 2017 the first travel ban suspended refugee admissions for 120 days, and the refugee ceiling then fell each fall: 45,000 for FY2018, 30,000 for FY2019, 18,000 for FY2020 and 15,000 for FY2021. Title 42 runs from March 2020 to May 2023. After 2021 the events turn to reversals and new pathways, including a FY2022 ceiling of 125,000 and parole programs for Venezuelans, Cubans, Haitians and Nicaraguans.',
-    credit: 'Sources: listed in each event’s tooltip. Timeline: Jai Binning, Tableau Public.',
+      'Interactive timeline in two parts: one slide at a time on top, with previous and next arrows, and a zoomable strip of event markers along the bottom, in rows for before Obama, Obama, Trump and Biden, under shaded bands for the three administrations. Each slide gives a date, a headline, a short description, the research questions it relates to and its sources. A week after the January 2017 inauguration, the first travel ban suspended refugee admissions for 120 days, and the refugee ceiling then fell each fall: 45,000 for FY2018, 30,000 for FY2019, 18,000 for FY2020 and 15,000 for FY2021. A September 2019 order let states and counties refuse refugee resettlement; a court blocked it in January 2020 and Biden revoked it in February 2021. Title 42 expulsions run from March 2020 to May 2023. After 2021 the events turn to reversals and new pathways, including a FY2022 ceiling of 125,000 and parole programs for Venezuelans, Cubans, Haitians and Nicaraguans.',
+    credit: 'Sources: named on each slide. Timeline: Jai Binning, TimelineJS.',
   },
   // Digital Method 3 (Analysis → Administrations and COVID-19)
   {
