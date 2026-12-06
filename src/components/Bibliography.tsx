@@ -4,7 +4,8 @@ import { Markdown } from './Markdown'
 import PaperCard from './PaperCard'
 import './Bibliography.css'
 
-// Groups inside the annotated bibliography. The dataset ('data') has its own card, `Dataset` below.
+// Groups inside the annotated bibliography. The dataset ('data') and other works cited ('cited') have
+// cards of their own, `Dataset` and `OtherWorksCited` below.
 const GROUPS: { kind: BibliographyEntry['kind']; title: string }[] = [
   { kind: 'scholarship', title: 'Scholarship' },
   { kind: 'tool', title: 'Tools & Methods' },
@@ -53,6 +54,17 @@ export function Dataset() {
   if (entries.length === 0) return null
   return (
     <PaperCard id="dataset" title="Dataset" tone="id" className="dataset">
+      <EntryList entries={entries} />
+    </PaperCard>
+  )
+}
+
+/** Works the narrative cites that aren't in the annotated bibliography, in a card of their own below it. */
+export function OtherWorksCited() {
+  const entries = entriesOf('cited')
+  if (entries.length === 0) return null
+  return (
+    <PaperCard id="other-works-cited" title="Other Works Cited">
       <EntryList entries={entries} />
     </PaperCard>
   )

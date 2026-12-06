@@ -179,7 +179,9 @@ export type BibliographyEntry = {
   url?: string
   /**
    * 'data' entries (our dataset) get a "Dataset" card of their own on the Sources page, above
-   * the annotated bibliography; the others are grouped inside it.
+   * the annotated bibliography; 'scholarship' and 'tool' entries are grouped inside it. 'cited'
+   * entries are other works the narrative cites that aren't in the annotated bibliography; they
+   * get an "Other Works Cited" card below it.
    */
-  kind: 'data' | 'scholarship' | 'tool'
+  kind: 'data' | 'scholarship' | 'tool' | 'cited'
 }

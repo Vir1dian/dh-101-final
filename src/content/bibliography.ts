@@ -3,6 +3,10 @@
 // alphabetically when shown, so add them in any order. Citations and
 // annotations are Markdown: *italics* for titles; a blank line starts a new
 // paragraph inside an annotation.
+//
+// Entries with `kind: 'cited'` (at the end) are not from that Doc: they are
+// other works the narrative cites, listed without annotations in an
+// "Other Works Cited" card below the annotated bibliography.
 
 import type { BibliographyEntry } from './types'
 
@@ -159,5 +163,15 @@ It is important to use this source because it shows the impact of federal immigr
 This resource is important because it gives insight into how people actually experience immigration laws and policy, bringing a humanistic perspective to our research project. Because the observations occurred during 2022 in President Joe Biden’s administration, we can compare that to other observations made during President Donald Trump’s administration or other previous presidents. The comparison can show how asylum seekers have navigated the immigration court system during those two time periods. It can also show us how two separate administrations have handled immigration policy differently.
 
 However, the resource also has limitations. The article does not directly compare the two administrations on immigration policy like our research aims to do. It only focuses on court observations from Biden’s presidential term. Furthermore, the sample size of 15 observations may not fully reflect the entire court system and therefore, cannot be generalized.`,
+  },
+  {
+    kind: 'cited',
+    citation:
+      'Nolasco, Claire Angelique, and Daniel Braaten. “The Role of Hospitable and Inhospitable States in the Process of Refugee Resettlement in the United States.” *Journal of Refugee Studies*, vol. 34, no. 1, Mar. 2021, pp. 634–62, [https://doi.org/10.1093/jrs/fez087](https://doi.org/10.1093/jrs/fez087).',
+  },
+  {
+    kind: 'cited',
+    citation:
+      'Siegler, Kirk. “Popular Refugee Resettlement Programs Closing under Trump Administration.” *NPR*, 12 Sept. 2019, [https://www.npr.org/2019/09/12/759967768/popular-refugee-resettlement-programs-closing-under-trump-administration](https://www.npr.org/2019/09/12/759967768/popular-refugee-resettlement-programs-closing-under-trump-administration).',
   },
 ]
