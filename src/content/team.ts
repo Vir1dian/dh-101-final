@@ -23,8 +23,6 @@ export const team: Member[] = [
     details: 'Oversaw the design and structure of the site. Drafted Wireframes. WIP DESCRIPTION',
     contact: [
       { href: 'https://www.linkedin.com/in/gavin-torrecampo-a93164267/' },
-      { href: 'https://github.com/Vir1dian' },
-      { href: 'https://vir1dian.github.io/portfolio/' },
     ],
     photo: gavinPhoto,
   },

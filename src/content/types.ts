@@ -98,7 +98,11 @@ export type Member = {
   role: string
   major?: string
   details?: string
-  /** Links shown under CONTACT. `label` defaults to the URL itself. */
+  /**
+   * Links shown under CONTACT, in a row. A LinkedIn profile shows as LinkedIn's logo. Any other
+   * link shows a link icon and `label`, a short name such as 'GitHub' or 'Portfolio' (without
+   * one, the site's address, e.g. 'github.com').
+   */
   contact?: { href: string; label?: string }[]
   /** Import the image file at the top of team.ts and put it here. */
   photo?: string
@@ -173,5 +177,9 @@ export type BibliographyEntry = {
   annotation?: string
   /** Link to the source, if there is one. */
   url?: string
+  /**
+   * 'data' entries (our dataset) get a "Dataset" card of their own on the Sources page, above
+   * the annotated bibliography; the others are grouped inside it.
+   */
   kind: 'data' | 'scholarship' | 'tool'
 }

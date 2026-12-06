@@ -42,6 +42,12 @@
   margin-top: 0.5em;
 }
 
+/* the Dataset card's last entry needs no rule under it: the card's frame closes it */
+.dataset .bibliography > li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 .bibliography__link {
   display: inline-block;
   margin-top: 0.35em;

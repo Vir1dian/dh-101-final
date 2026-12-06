@@ -51,10 +51,10 @@ export const visualizations: Visualization[] = [
     kind: 'tableau',
     embedUrl: 'https://public.tableau.com/views/LineGraphDH101/Dashboard2?:showVizHome=no&:embed=true',
     link: 'https://public.tableau.com/app/profile/jai.binning/viz/LineGraphDH101/Dashboard2',
-    // A dashboard at Tableau's default fixed size. Delete `fixedSize` once Jai sets it to
-    // Automatic (Dashboard → Size); it then fills a 4:3 box like the other charts.
-    fixedSize: { width: 1000, height: 800 },
-    aspectRatio: '4 / 3',
+    // A dashboard set to Automatic size (checked Dec 6), so it fills its box like a single sheet:
+    // 16:10, the same shape and width as Melvin's chart below it. Below a ~800 px wide card
+    // (16:10 → under ~500 px tall), Tableau swaps in its phone layout, as for Kevin's map.
+    aspectRatio: '16 / 10',
     caption:
       'Refugee admissions peaked at 85,020 in 2016 and fell to 22,390 by 2018, while asylum grants rose to 45,580 in 2019. Both reached their lowest points in 2021 and their highest in 2024.',
     description:

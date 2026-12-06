@@ -1,9 +1,54 @@
 import type { ReactNode } from 'react'
 import type { Member } from '../content/types'
+import { LinkIcon, LinkedInIcon } from './icons'
 import Watermark from './Watermark'
 import './MemberCard.css'
 
 const PLACEHOLDER = 'content here'
+
+type Contact = NonNullable<Member['contact']>[number]
+
+/** linkedin.com, with or without www. (or a country prefix like ca.) */
+function isLinkedIn(href: string) {
+  try {
+    return /(^|\.)linkedin\.com$/i.test(new URL(href).hostname)
+  } catch {
+    return false
+  }
+}
+
+/** The short name beside the link icon: the entry's `label`, else the site's address. */
+function shortName({ href, label }: Contact) {
+  if (label) return label
+  if (href.startsWith('mailto:')) return 'Email'
+  try {
+    return new URL(href).hostname.replace(/^www\./, '')
+  } catch {
+    return href
+  }
+}
+
+/**
+ * A LinkedIn link is LinkedIn's logo on its own; any other link is a link icon and a short name.
+ * Screen readers hear whose link it is, e.g. "Gavin Torrecampo’s LinkedIn".
+ */
+function ContactLink({ link, name }: { link: Contact; name: string }) {
+  if (isLinkedIn(link.href)) {
+    return (
+      <a className="contact contact--linkedin" href={link.href}>
+        <LinkedInIcon className="contact__icon" />
+        <span className="visually-hidden">{name}’s LinkedIn</span>
+      </a>
+    )
+  }
+  return (
+    <a className="contact" href={link.href}>
+      <LinkIcon className="contact__icon" />
+      <span className="visually-hidden">{name}’s </span>
+      {shortName(link)}
+    </a>
+  )
+}
 
 function Field({ label, children, variant }: { label: string; children?: ReactNode; variant?: 'name' | 'small' }) {
   const empty = children === undefined || children === '' || (Array.isArray(children) && children.length === 0)
@@ -19,7 +64,7 @@ function Field({ label, children, variant }: { label: string; children?: ReactNo
 export default function MemberCard({ member }: { member: Member }) {
   const links = member.contact?.map((link) => (
     <li key={link.href}>
-      <a href={link.href}>{link.label ?? link.href}</a>
+      <ContactLink link={link} name={member.name} />
     </li>
   ))
 

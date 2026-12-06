@@ -121,10 +121,34 @@
   opacity: 0.45;
 }
 
+/* contact links in a row: LinkedIn's logo alone, anything else a link icon + short name */
 .field__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 0.75em;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  vertical-align: top;
+}
+
+/* about a line of text tall, and never under 24 px (the smallest tap target WCAG allows) */
+.contact__icon {
+  flex: none;
+  width: max(24px, 1.25em);
+  height: max(24px, 1.25em);
+}
+
+/* LinkedIn allows its logo in blue, black or white only */
+.contact--linkedin {
+  color: #000;
 }
 
 @media (max-width: 480px) {
