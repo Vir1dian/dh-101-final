@@ -17,3 +17,13 @@ First of all, TravelCrew is a student research team at the University of Califor
 ### Presentation
 
 *Placeholder: why the site is organized the way it is, and the choices behind the visualizations, map and design.*
+
+## Acknowledgements
+
+### Pietro Santachiara
+
+We would like to thank Pietro for his consistent support, guidance, and advice on our narrative and project. All of his amazing feedback helped us elevate our final project. Thank you so much for holding amazing labs every Friday!
+
+### Professor Wendy Kurtz
+
+We are really grateful for the knowledge Professor Kurtz shared with us, as well as her deep passion for digital humanities. Her lectures on the various tools we can use to present digital humanities were extremely helpful. Thank you so much for a wonderful course!

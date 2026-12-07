@@ -31,17 +31,17 @@ export const visualizations: Visualization[] = [
   // timeline fills the frame; `height: 650` sets the frame instead.
   {
     id: 'policy-timeline',
-    title: 'Timeline of U.S. immigration and refugee policy, 1980–2023',
+    title: 'Timeline of U.S. immigration and refugee policy, 2012–2023',
     kind: 'iframe',
     embedUrl:
-      'https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vQPJePqLf162NhBI_yJlATm815LMAoMLBB0t4JuTXz2X_6Z96ms4BDeezRFPo8HTptt_vVC0wTjqGou&font=Default&lang=en&initial_zoom=2&width=100%25&height=100%25',
+      'https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vS1ZkMKidc4NbeqdLgmYCOSNmmXBOxFHAlC_L8V3kwmZqL97TprBaMwEv1-phC7OKHIaWtsHBY-4Ye_&font=Default&lang=en&initial_zoom=2&width=100%25&height=100%25',
     // The same page on its own, filling the reader's window.
-    link: 'https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vQPJePqLf162NhBI_yJlATm815LMAoMLBB0t4JuTXz2X_6Z96ms4BDeezRFPo8HTptt_vVC0wTjqGou&font=Default&lang=en&initial_zoom=2&width=100%25&height=100%25',
+    link: 'https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vS1ZkMKidc4NbeqdLgmYCOSNmmXBOxFHAlC_L8V3kwmZqL97TprBaMwEv1-phC7OKHIaWtsHBY-4Ye_&font=Default&lang=en&initial_zoom=2&width=100%25&height=100%25',
     height: 650,
     caption:
-      '54 events from 1980 to 2023, most of them from 2017 on: refugee ceilings, travel bans, state resettlement decisions, COVID-era border policy and the Biden administration’s reversals. Move through the slides with the arrows or by clicking an event in the strip along the bottom; each slide names its sources.',
+      '50 events from 2012 to 2023, most of them from 2017 on: refugee ceilings, travel bans, state resettlement decisions, COVID-era border policy and the Biden administration’s reversals. Move through the slides with the arrows or by clicking an event in the strip along the bottom; each slide names its sources.',
     description:
-      'Interactive timeline in two parts: one slide at a time on top, with previous and next arrows, and a zoomable strip of event markers along the bottom, in rows for before Obama, Obama, Trump and Biden, under shaded bands for the three administrations. Each slide gives a date, a headline, a short description, the research questions it relates to and its sources. A week after the January 2017 inauguration, the first travel ban suspended refugee admissions for 120 days, and the refugee ceiling then fell each fall: 45,000 for FY2018, 30,000 for FY2019, 18,000 for FY2020 and 15,000 for FY2021. A September 2019 order let states and counties refuse refugee resettlement; a court blocked it in January 2020 and Biden revoked it in February 2021. Title 42 expulsions run from March 2020 to May 2023. After 2021 the events turn to reversals and new pathways, including a FY2022 ceiling of 125,000 and parole programs for Venezuelans, Cubans, Haitians and Nicaraguans.',
+      'Interactive timeline in two parts: one slide at a time on top, with previous and next arrows, and a zoomable strip of event markers along the bottom, in rows for the Obama, Trump and Biden administrations, under shaded bands for each. Each slide gives a date, a headline, a short description, the research questions it relates to and its sources. A week after the January 2017 inauguration, the first travel ban suspended refugee admissions for 120 days, and the refugee ceiling then fell each fall: 45,000 for FY2018, 30,000 for FY2019, 18,000 for FY2020 and 15,000 for FY2021. A September 2019 order let states and counties refuse refugee resettlement; a court blocked it in January 2020 and Biden revoked it in February 2021. Title 42 expulsions run from March 2020 to May 2023. After 2021 the events turn to reversals and new pathways, including a FY2022 ceiling of 125,000 and parole programs for Venezuelans, Cubans, Haitians and Nicaraguans.',
     credit: 'Sources: named on each slide. Timeline: Jai Binning, TimelineJS.',
   },
   // Digital Method 3 (Analysis → Administrations and COVID-19)

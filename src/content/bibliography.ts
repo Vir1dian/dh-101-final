@@ -4,9 +4,9 @@
 // annotations are Markdown: *italics* for titles; a blank line starts a new
 // paragraph inside an annotation.
 //
-// Entries with `kind: 'cited'` (at the end) are not from that Doc: they are
-// other works the narrative cites, listed without annotations in an
-// "Other Works Cited" card below the annotated bibliography.
+// The last two entries (Nolasco and Braaten; Siegler) are not in that Doc:
+// they were added on Dec 6 for the "Refugee Declines Mapped" text in chapter
+// ii, with short annotations written for the site.
 
 import type { BibliographyEntry } from './types'
 
@@ -165,13 +165,15 @@ This resource is important because it gives insight into how people actually exp
 However, the resource also has limitations. The article does not directly compare the two administrations on immigration policy like our research aims to do. It only focuses on court observations from Biden’s presidential term. Furthermore, the sample size of 15 observations may not fully reflect the entire court system and therefore, cannot be generalized.`,
   },
   {
-    kind: 'cited',
+    kind: 'scholarship',
     citation:
       'Nolasco, Claire Angelique, and Daniel Braaten. “The Role of Hospitable and Inhospitable States in the Process of Refugee Resettlement in the United States.” *Journal of Refugee Studies*, vol. 34, no. 1, Mar. 2021, pp. 634–62, [https://doi.org/10.1093/jrs/fez087](https://doi.org/10.1093/jrs/fez087).',
+    annotation: `This article compares refugee resettlement across the 50 states from 2002 to 2010 to explain why some states resettle more refugees for their population than others. It finds that states with a moralistic political culture resettle the most, that conservative states resettled more than liberal ones, and that Wyoming, the only state without a resettlement program, resettles almost none. It supports the analysis of the Refugee Declines map.`,
   },
   {
-    kind: 'cited',
+    kind: 'scholarship',
     citation:
       'Siegler, Kirk. “Popular Refugee Resettlement Programs Closing under Trump Administration.” *NPR*, 12 Sept. 2019, [https://www.npr.org/2019/09/12/759967768/popular-refugee-resettlement-programs-closing-under-trump-administration](https://www.npr.org/2019/09/12/759967768/popular-refugee-resettlement-programs-closing-under-trump-administration).',
+    annotation: `This NPR report follows Missoula, Montana, which restarted refugee resettlement in 2016 and had resettled about 330 refugees by 2019. It shows how the Trump administration’s cuts threatened local offices, citing a Refugee Council USA count of 51 programs closed and 41 offices suspended in 23 states. It supports the analysis of the Refugee Declines map, including Montana’s increase.`,
   },
 ]
