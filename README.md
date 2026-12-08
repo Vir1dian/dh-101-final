@@ -25,7 +25,7 @@ src/content/            ← everything the team edits
   analysis.ts           chapter list and order
   team.ts               member cards on the About page
   visualizations.ts     every chart / map / embed
-  bibliography.ts       annotated bibliography on the Sources page
+  bibliography.ts       annotated bibliography (Sources) + dataset card (Sources, Data)
   site.ts               site name, footer, nav tabs
 src/components/         layout pieces (NavBar, Hero, PaperCard, MemberCard…)
 src/styles/tokens.css   colours, fonts and sizes from Figma
@@ -71,7 +71,7 @@ Don't edit the prose in the `.md` files directly until the lock, or the site and
 ## Team, bibliography, chapters
 
 - **Team member:** edit `src/content/team.ts`. For a photo, add a square image to `src/assets/team/`, import it at the top of the file and set `photo`. Contact links go in `contact`: a LinkedIn profile URL shows as the LinkedIn logo; any other link shows a link icon and its `label`, a short name like `'GitHub'` (without a label, the site's address).
-- **Bibliography entry:** add to `src/content/bibliography.ts`. Entries are sorted alphabetically (a leading "The", "A" or "An" is ignored); use `*asterisks*` for italic titles. The dataset (`kind: 'data'`) shows in its own "Dataset" card above the annotated bibliography.
+- **Bibliography entry:** add to `src/content/bibliography.ts`. Entries are sorted alphabetically (a leading "The", "A" or "An" is ignored); use `*asterisks*` for italic titles. The dataset (`kind: 'data'`) shows in its own "Dataset" card, above the annotated bibliography on the Sources page and at the top of the Data page, where its `documentation` link (the data dictionaries) shows under the citation. Inside the annotated bibliography, the kinds get headings ("Scholarship", "Tools & Methods") only when more than one kind has entries.
 - **Analysis chapter:** add a `.md` file in `src/content/analysis/`, import it in `analysis.ts` and add an entry. The order in that list is the reading order. The dropdown under the Analysis tab picks it up automatically, numeral and all, and widens to fit the longest title. The entry's `summary` and `caption` are the text on the chapter's block (see below).
 
 ## Hero background clip

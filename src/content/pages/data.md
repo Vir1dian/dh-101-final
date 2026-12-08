@@ -1,7 +1,5 @@
 ## About the Dataset
 
-Source: [State Immigration Data](https://ohss.dhs.gov/topics/immigration/state-immigration-data), U.S. Department of Homeland Security, Office of Homeland Security Statistics ([data dictionaries](https://ohss.dhs.gov/about-our-data/governance/data-dictionaries)).
-
 Our dataset contains information about immigration trends across the United States over different years. Each category lays out the total number of people in each state, the rate per million residents, and the state's ranking. Explicitly, the dataset includes information on lawful permanent residents, non-immigrants, refugees, and both affirmative and defensive asylum recipients.
 
 Our dataset illuminates multiple totals based on populations of each state. These categories include the total population, the total number of lawful permanent residents and their relative categories by arrival (new arrivals or adjustments, meaning they were already present in the US and were granted a green card), total number of non-immigrants, the total number of naturalizations, the total number of refugees, and the total number of asylees. Each of these categories is assigned to entries separated by year. Our data set can reveal trends over the years from 2013 to 2022. We can represent each of these categories relative to the total population and/or as a proportion. We can analyze these trends over time to recognize a trend around significant events. These events can include new administrations coming into office, new policies being formed, and the COVID-19 pandemic.

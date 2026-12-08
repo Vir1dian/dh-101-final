@@ -177,9 +177,12 @@ export type BibliographyEntry = {
   annotation?: string
   /** Link to the source, if there is one. */
   url?: string
+  /** For a 'data' entry: a Markdown link to its documentation, shown under the citation on the Data page. */
+  documentation?: string
   /**
-   * 'data' entries (our dataset) get a "Dataset" card of their own on the Sources page, above
-   * the annotated bibliography; the others are grouped inside it.
+   * 'data' entries (our dataset) get a "Dataset" card of their own: above the annotated
+   * bibliography on the Sources page and at the top of the Data page. The others go in the
+   * annotated bibliography, under a heading per kind when more than one kind has entries.
    */
   kind: 'data' | 'scholarship' | 'tool'
 }

@@ -15,6 +15,7 @@ export const bibliography: BibliographyEntry[] = [
     kind: 'data',
     citation:
       'U.S. Department of Homeland Security, Office of Homeland Security Statistics. *State Immigration Data*. [https://ohss.dhs.gov/topics/immigration/state-immigration-data](https://ohss.dhs.gov/topics/immigration/state-immigration-data).',
+    documentation: '[OHSS data dictionaries](https://ohss.dhs.gov/about-our-data/governance/data-dictionaries)',
   },
   {
     kind: 'scholarship',

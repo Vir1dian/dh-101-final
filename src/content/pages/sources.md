@@ -1,3 +1,3 @@
 ## Sources
 
-*Placeholder: a short note on how we found, chose and used our sources. The annotated bibliography follows.*
+The charts and maps on this site are built from one dataset, the Department of Homeland Security’s *State Immigration Data*, cited below and described and critiqued on the [Data page](/data). The narrative around them draws on the annotated bibliography that follows. Each team member chose and annotated three sources on U.S. immigration, refugee and asylum policy; two more (Nolasco and Braaten; Siegler) were added while chapter ii was being written and carry shorter annotations. Entries follow MLA 9 style and are listed alphabetically; open an entry’s annotation for a summary of the source and how it relates to the project.
