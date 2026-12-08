@@ -5,8 +5,10 @@
 
 import type { Member } from './types'
 
+import melvinPhoto from '../assets/team/melvin.jpg'
 import gavinPhoto from '../assets/team/gavin.jpg'
 import jaiPhoto from '../assets/team/jai.jpg'
+import francescaPhoto from '../assets/team/francesca.jpg'
 
 export const team: Member[] = [
   {
@@ -15,14 +17,21 @@ export const team: Member[] = [
     role: 'Project Manager',
     details:
       'Hi! My name is Melvin, a third year Statistics and Data Science major. As the project manager, I ensured that communication among team members was efficient, and kept track of all project documentation.',
+    contact: [
+      { href: 'https://www.linkedin.com/in/melvin-tam0/' },
+      { href: 'https://github.com/Melvin-Tam' },
+    ],
+    photo: melvinPhoto,
   },
   {
     name: 'Gavin Torrecampo',
     major: 'Computer Science',
     role: 'Web Designer',
-    details: 'Oversaw the design and structure of the site. Drafted Wireframes. WIP DESCRIPTION',
+    details: 'Hey, I\'m Gavin! I\'m a fourth year in Computer Science. I have a lot of experience designing and building websites, and recently also in video game development. As the team\'s Web Designer, I oversaw the design and structure of the site, drafting wireframes in Figma, and then deploying our full site with GitHub pages.',
     contact: [
       { href: 'https://www.linkedin.com/in/gavin-torrecampo-a93164267/' },
+      { href: 'https://github.com/Vir1dian' },
+      { href: 'https://vir1dian.github.io/portfolio/' },
     ],
     photo: gavinPhoto,
   },
@@ -49,5 +58,6 @@ export const team: Member[] = [
     role: 'Content Developer',
     details:
       "Hi! My name is Francesca, and my major is Econ. I am interested in business, data analysis, and how economic and social factors affect people's lives. As a content developer for TravelCrew, I am responsible for organizing research results and creating clear and engaging content for the website. Through this project, I hope to explore immigration trends from different perspectives, make complex data more understandable, and make it more meaningful for our audience.",
+    photo: francescaPhoto,
   },
 ]

@@ -59,7 +59,7 @@
 
 .member__top {
   display: flex;
-  align-items: center;
+  align-items: start;
   gap: var(--card-pad);
 }
 
