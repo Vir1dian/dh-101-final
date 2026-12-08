@@ -77,23 +77,24 @@ export const visualizations: Visualization[] = [
     credit: 'Data: DHS Office of Homeland Security Statistics. Chart: Melvin Tam, Tableau Public.',
   },
   // Animated map (Analysis → Admissions by State). Replaces Jai's bar chart (Digital Method 5).
-  // Kevin's Dec 1 version: a dashboard set to Automatic, zoomed to the lower 48 with Alaska and
-  // Hawaii insets, no state filter. Caption and description describe it as published then. Still
-  // asked of Kevin: title typo and "arrivals", start on Obama 2013, one neutral colour, and inset
-  // circles on the main map's size scale. Below a ~800 px wide card (16:10 → under ~500 px tall),
-  // Tableau swaps in its phone layout for this dashboard.
+  // Kevin's Dec 4 version, workbook "(ANIMATED MAP)Refugee Totals by Year (2013-2024)": a filled
+  // map (states shaded in six steps by that year's arrivals, one hue per administration), lower 48
+  // with Alaska and Hawaii insets, set to Automatic, opens on Biden 2023. It replaced his Dec 1
+  // circle map (MapRefugeeTotalsbyStateandYear2013-2024) because his Dec 8 text describes shading.
+  // Still asked of Kevin: title typo and "arrivals", start on Obama 2013, colours by administration.
+  // Below a ~800 px wide card (16:10 → under ~500 px tall), Tableau swaps in its phone layout.
   {
     id: 'refugee-arrivals-by-year-map',
     title: 'Refugee arrivals by state each year, FY2013–2024',
     kind: 'tableau',
     embedUrl:
-      'https://public.tableau.com/views/MapRefugeeTotalsbyStateandYear2013-2024/Dashboard1?:showVizHome=no&:embed=true',
-    link: 'https://public.tableau.com/app/profile/kevin.blake5347/viz/MapRefugeeTotalsbyStateandYear2013-2024/Dashboard1',
+      'https://public.tableau.com/views/ANIMATEDMAPRefugeeTotalsbyYear2013-2024/Dashboard1?:showVizHome=no&:embed=true',
+    link: 'https://public.tableau.com/app/profile/kevin.blake5347/viz/ANIMATEDMAPRefugeeTotalsbyYear2013-2024/Dashboard1',
     aspectRatio: '16 / 10',
     caption:
-      'Each circle is one state’s refugee arrivals that year, colored by the administration in office. The circles shrink after 2017, are smallest around 2020–2021, and grow back to their largest by 2024. Use the arrows or the play button to step through the years.',
+      'Each state is shaded by its refugee arrivals that year, in the color of the administration in office: the darker the state, the more arrivals. Most states turn lighter under Trump, are lightest in 2020–2021, and darken again by 2024. Use the year menu, the arrows or the play button to step through the years.',
     description:
-      'Animated map of the lower 48 states, with insets for Alaska and Hawaii, and one circle per state sized by that year’s refugee arrivals and colored by administration: dark blue for Obama (2013–2016), red for Trump (2017–2020) and teal for Biden (2021–2024). A page control steps through the years; the map opens on 2024. In the busiest years the circles in the East overlap; from 2018 to 2022 they are much smaller, smallest in 2020–2021. Texas, for example, had 7,470 arrivals in 2013 and 9,750 in 2024.',
+      'Animated map of the lower 48 states, with insets for Alaska and Hawaii. Each state is filled in one of six shades for that year’s refugee arrivals (under 100, 100–500, 500–750, 750–1,000, 1,000–5,000 and over 5,000), in a separate color for each administration: teal for Obama (2013–2016), red for Trump (2017–2020) and blue for Biden (2021–2024). A year menu, arrows and a play button step through the years; the map opens on 2023. Under Obama most states are mid to dark, with Texas and California the darkest. Under Trump the shades lighten; by 2020 only a few states, such as California, Texas, Washington and New York, stand out in darker red. 2021 is the lightest year, and by 2024 most states are mid-blue again, with California, Texas and New York the darkest. Texas, for example, had 7,470 arrivals in 2013 and 9,750 in 2024.',
     credit: 'Data: DHS Office of Homeland Security Statistics. Map: Kevin Blake, Tableau Public.',
   },
   // Research question 2 (Analysis → Political Leaning). Kevin's chart, published Dec 3: a single
