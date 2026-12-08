@@ -1,12 +1,16 @@
 import { site } from '../content/site'
 import './Watermark.css'
 
-/** Faint "IMMIGRATION / ARCHIVE" stamp behind cards. Purely decorative. */
+/**
+ * Faint "IMMIGRATION / ARCHIVE" stamp behind cards. Purely decorative, so its words are drawn by
+ * CSS (Watermark.css) rather than written as text: contrast checkers (WAVE, axe) don't report the
+ * faint stamp as unreadable text, and it doesn't turn up in copied text or with styles off.
+ */
 export default function Watermark({ className = '' }: { className?: string }) {
   return (
     <div className={`watermark ${className}`} aria-hidden="true">
       {site.title.split(' ').map((word) => (
-        <span key={word}>{word}</span>
+        <span key={word} data-word={word} />
       ))}
     </div>
   )

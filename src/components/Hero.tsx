@@ -44,9 +44,9 @@ export default function Hero({ hero }: { hero: HeroConfig }) {
   return (
     <header className="hero" ref={ref}>
       <div className="hero__card">
-        <div className="hero__media">
-          {video && (
-            // Decorative: what the clip shows belongs in the caption.
+        {video && (
+          <div className="hero__media">
+            {/* Decorative: what the clip shows belongs in the caption. */}
             <video
               ref={videoRef}
               className="hero__video"
@@ -59,8 +59,8 @@ export default function Hero({ hero }: { hero: HeroConfig }) {
               aria-hidden="true"
               tabIndex={-1}
             />
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="hero__content">
           <h1 className="hero__title">{hero.title}</h1>

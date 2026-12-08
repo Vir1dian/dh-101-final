@@ -8,6 +8,8 @@ type Props = CardOptions & {
   title?: ReactNode
   /** Override the heading's id (otherwise `${id}-title`). */
   titleId?: string
+  /** The title's heading level: 2, or 1 when the card's title is the page's own title. */
+  headingLevel?: 1 | 2
   className?: string
   children?: ReactNode
   /** Rendered inside the card after the text, e.g. the About page's member cards. */
@@ -22,6 +24,7 @@ export default function PaperCard({
   id,
   title,
   titleId,
+  headingLevel = 2,
   tone = 'paper',
   ruled,
   numerals,
@@ -33,6 +36,7 @@ export default function PaperCard({
   extra,
 }: Props) {
   const headingId = titleId ?? (id ? `${id}-title` : undefined)
+  const Heading = headingLevel === 1 ? 'h1' : 'h2'
   const classes = [
     'card',
     `card--${tone}`,
@@ -51,9 +55,9 @@ export default function PaperCard({
       {!NO_WATERMARK.has(tone) && <Watermark className="card__watermark" />}
       {decoration && <img className="card__decoration" src={decoration.src} alt="" />}
       {title && (
-        <h2 id={headingId} className="card__title">
+        <Heading id={headingId} className="card__title">
           {title}
-        </h2>
+        </Heading>
       )}
       {figure ? (
         <div className="card__split">

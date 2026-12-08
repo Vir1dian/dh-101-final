@@ -43,6 +43,17 @@ const headingLevel = (node: RootContent | ElementContent) =>
 const isFootnotes = (node: RootContent): node is Element =>
   node.type === 'element' && node.tagName === 'section' && 'dataFootnotes' in node.properties
 
+/** Whether two headings say the same thing ("Administrations & COVID-19" = "Administrations and COVID-19"). */
+export function sameHeading(a: string, b: string): boolean {
+  const norm = (text: string) =>
+    text
+      .toLowerCase()
+      .replace(/&/g, ' and ')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim()
+  return norm(a) === norm(b)
+}
+
 /**
  * Split a document into cards: one per top-level heading.
  *

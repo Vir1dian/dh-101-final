@@ -61,6 +61,8 @@
   padding-inline: 0;
   border-block: 8px solid var(--paper);
   border-radius: 0;
+  /* no paper to clip to, and the text runs to the edges: let focus rings there show whole */
+  overflow: visible;
 }
 
 /* About "clipboard": a dark board that holds other cards */
@@ -115,6 +117,8 @@
 
 .card__body {
   min-width: 0;
+  /* long URLs (the bibliography's) break onto the next line instead of running out of the card on phones */
+  overflow-wrap: break-word;
 }
 
 /* a blank line between paragraphs, as in the Figma paragraph template */

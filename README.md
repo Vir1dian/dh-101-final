@@ -41,7 +41,7 @@ The Google Docs are the master copy until we lock content for the showcase. To b
 
 Don't edit the prose in the `.md` files directly until the lock, or the site and the Doc will drift apart. Layout settings live in the `.ts` files, so re-exporting never wipes them.
 
-**How a Doc becomes cards:** each top-level heading in the Doc (Heading 1 or Heading 2, whichever the Doc uses for its sections) starts a new paper card, and the heading becomes the card title. A single title heading at the very top of the Doc is skipped. Footnotes are collected in a "Notes" card at the end.
+**How a Doc becomes cards:** each top-level heading in the Doc (Heading 1 or Heading 2, whichever the Doc uses for its sections) starts a new paper card, and the heading becomes the card title. A single title heading at the very top of the Doc is skipped. Footnotes are collected in a "Notes" card at the end. On a chapter page, a first heading that just repeats the chapter's name (like "Introduction" in `01-introduction.md`) gives its card no title, since the chapter's header right above already shows it. On the Analysis and Sources pages, the first heading is the page's own title (its `h1`).
 
 **Styling a card:** in `pages.ts`, add the heading as a slug under `cards`: "Research Questions" becomes `'research-questions'`. The options are `tone` (`'paper'`, `'sage'`, `'sky'`, `'id'`, `'open'`, `'board'`; see the Figma paragraph templates), `ruled`, `numerals`, `lead`, `figure` and `decoration`, plus `layout: 'id-cards'`, which turns each item of the section's list into an ID card like the Home research questions (see `src/content/types.ts`). If a heading gets renamed in the Doc, the browser console says which card setting no longer matches anything.
 
@@ -76,7 +76,7 @@ Don't edit the prose in the `.md` files directly until the lock, or the site and
 
 ## Hero background clip
 
-The Home hero can play a looping clip behind the title, darkened so the text stays readable.
+The Home hero can play a looping clip behind the title, darkened so the text stays readable (40% brightness, plus a shade along the bottom under the caption).
 
 1. Put the clip and a still frame from it in `src/assets/hero/` (the current ones are `DH101HeroV1.mp4` and `DH101HeroV1-poster.jpg`). Use the clip's first frame, so nothing jumps when it starts playing.
 2. In `src/content/pages.ts`, point the two `import` lines at them and update the `credit`.
@@ -100,4 +100,16 @@ Each Analysis chapter has a block, a thin strip like the hero: it's the chapter'
 3. Use `caption` to say what the photo shows; the photo itself is hidden from screen readers.
 
 The block crops the photo to fit. On wide screens it's a thin strip (about 7.7:1 at 1920 wide, so only a band about a fifth of a 3:2 photo's height shows); on phones it's closer to square. Pick landscape photos whose subject fits in a horizontal band, then set `focus` to keep it in view: the second number (top → bottom) picks the band on wide screens, the first (left → right) picks the slice on phones. Export about 2400 px wide as JPG or WebP, ideally under 300 KB.
+
+The photo is shown at 40% brightness, with a shade that deepens toward the bottom, so the light text over it stays readable. A very bright patch right behind the title or summary (a window, a white wall) can still make them hard to read; if a new photo has one, move `focus` so the patch sits elsewhere.
+
+## Accessibility
+
+The course requires real headings, descriptive link text and alt text, and the rubric also asks for readable contrast and captioned, credited media. How the site handles them, so new content keeps them:
+
+- **Headings:** use the Docs' heading styles (Heading 2 for a section, Heading 3 inside it), never bold text standing in for a heading. Every page has one `h1`: the hero on Home, the header on a chapter page, otherwise the page's name.
+- **Links:** link text says where it goes ("the Data page"), never "click here". Bibliography entries keep their URL or DOI as the link, as MLA asks; the citation around it says what it is.
+- **Images and charts:** chapter photos and the hero clip are described by their `caption`, so the image itself is hidden from screen readers (otherwise it would be read twice). Every chart needs a `description` in `visualizations.ts`: it's the "Text description" under the chart. Team photos read "Portrait of <name>".
+- **Contrast:** text on the paper cards and on the dark page is 4.5:1 or more. Over photos, see *Chapter photos* above.
+- **Checking:** run the [WAVE browser extension](https://wave.webaim.org/extension/) on each page after a change. WAVE's website (wave.webaim.org/report) can't check this site: it loads the page from its own address, where the site's router shows a blank page, so it reports no errors on an empty page.
 

@@ -7,8 +7,7 @@ export default function NotFoundPage() {
   return (
     <div className="page">
       <title>{pageTitle('Page not found', site.title)}</title>
-      <h1 className="visually-hidden">Page not found</h1>
-      <PaperCard id="not-found" title="Page not found">
+      <PaperCard id="not-found" title="Page not found" headingLevel={1}>
         <p>
           This page isn't in the archive. Try the <Link to="/">home page</Link> or the tabs above.
         </p>

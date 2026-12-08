@@ -67,10 +67,16 @@ type CardsProps = {
   after?: Record<string, ReactNode>
   /** Extra elements to place inside a given card, after its text, keyed by heading slug. */
   inside?: Record<string, ReactNode>
+  /**
+   * What the first card's heading is to the page. 'h1': the page's own title (the Analysis and
+   * Sources pages open with a card named after the page), so it's the page's <h1>. 'untitled': the
+   * page's header right above already shows those words (a chapter page), so the card goes without.
+   */
+  firstCard?: 'h1' | 'untitled'
 }
 
 /** Render a Markdown page as a stack of paper cards, one per top-level heading. */
-export function MarkdownCards({ source, cards = {}, after = {}, inside = {} }: CardsProps) {
+export function MarkdownCards({ source, cards = {}, after = {}, inside = {}, firstCard }: CardsProps) {
   const sections = toSections(source)
   const ids = new Set(sections.map((s) => s.id))
   const extras = { ...inside, ...after }
@@ -89,15 +95,16 @@ export function MarkdownCards({ source, cards = {}, after = {}, inside = {} }: C
 
   return (
     <>
-      {sections.map((section) => (
+      {sections.map((section, index) => (
         <Fragment key={section.id}>
           {cards[section.id]?.layout === 'id-cards' ? (
             <IdCards section={section} options={cards[section.id]} />
           ) : (
             <PaperCard
               id={section.id}
-              title={section.title}
+              title={index === 0 && firstCard === 'untitled' ? undefined : section.title}
               titleId={section.titleId}
+              headingLevel={index === 0 && firstCard === 'h1' ? 1 : 2}
               extra={inside[section.id]}
               {...cards[section.id]}
             >

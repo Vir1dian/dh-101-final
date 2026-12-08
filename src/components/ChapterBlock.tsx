@@ -20,15 +20,15 @@ type Props = {
  */
 export default function ChapterBlock({ chapter, number, to }: Props) {
   const { image, caption } = chapter
-  const titleId = `chapter-${chapter.slug}-title`
-  const summaryId = `chapter-${chapter.slug}-summary`
   const Heading = to ? 'h2' : 'h1'
+  // each text sits in a "mark" span: the highlight behind it on hover, line by line
+  const title = <span className="chapter-block__mark">{chapter.title}</span>
 
   const content = (
     <>
-      <span className="chapter-block__media">
-        {image && (
-          // Decorative: what the photo shows belongs in the caption.
+      {image && (
+        <span className="chapter-block__media">
+          {/* Decorative: what the photo shows belongs in the caption. */}
           <img
             className="chapter-block__image"
             src={image.src}
@@ -37,18 +37,25 @@ export default function ChapterBlock({ chapter, number, to }: Props) {
             loading={to ? 'lazy' : 'eager'}
             decoding="async"
           />
-        )}
-      </span>
+        </span>
+      )}
       {/* the list's own numbering (or the breadcrumb on a chapter page) says this to screen readers */}
       <span className="chapter-block__numeral" aria-hidden="true">
         {roman(number)}
       </span>
-      {/* each text sits in a "mark" span: the highlight behind it on hover, line by line */}
       <div className="chapter-block__details">
-        <Heading id={titleId} className="chapter-block__title">
-          <span className="chapter-block__mark">{chapter.title}</span>
+        <Heading className="chapter-block__title">
+          {/* The link is the title alone, so its name is exactly what it shows; it stretches over
+              the whole block (ChapterBlock.css), so the block is still one big click target. */}
+          {to ? (
+            <Link to={to} className="chapter-block__link">
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
         </Heading>
-        <p id={summaryId} className="chapter-block__summary">
+        <p className="chapter-block__summary">
           <span className="chapter-block__mark">{chapter.summary}</span>
         </p>
         {(caption || image?.credit) && (
@@ -65,20 +72,9 @@ export default function ChapterBlock({ chapter, number, to }: Props) {
     </>
   )
 
-  if (!to) {
-    return <header className="chapter-block">{content}</header>
-  }
-
-  return (
-    // Named by its title alone (the summary is its description), so screen
-    // readers don't read the whole block out as the link text.
-    <Link
-      to={to}
-      className="chapter-block chapter-block--link"
-      aria-labelledby={titleId}
-      aria-describedby={summaryId}
-    >
-      {content}
-    </Link>
+  return to ? (
+    <div className="chapter-block chapter-block--link">{content}</div>
+  ) : (
+    <header className="chapter-block">{content}</header>
   )
 }

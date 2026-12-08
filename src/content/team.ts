@@ -19,7 +19,7 @@ export const team: Member[] = [
       'Hi! My name is Melvin, a third year Statistics and Data Science major. As the project manager, I ensured that communication among team members was efficient, and kept track of all project documentation.',
     contact: [
       { href: 'https://www.linkedin.com/in/melvin-tam0/' },
-      { href: 'https://github.com/Melvin-Tam' },
+      { href: 'https://github.com/Melvin-Tam', label: 'GitHub' },
     ],
     photo: melvinPhoto,
   },
@@ -30,8 +30,8 @@ export const team: Member[] = [
     details: 'Hey, I\'m Gavin! I\'m a fourth year in Computer Science. I have a lot of experience designing and building websites, and recently also in video game development. As the team\'s Web Designer, I oversaw the design and structure of the site, drafting wireframes in Figma, and then deploying our full site with GitHub pages.',
     contact: [
       { href: 'https://www.linkedin.com/in/gavin-torrecampo-a93164267/' },
-      { href: 'https://github.com/Vir1dian' },
-      { href: 'https://vir1dian.github.io/portfolio/' },
+      { href: 'https://github.com/Vir1dian', label: 'GitHub' },
+      { href: 'https://vir1dian.github.io/portfolio/', label: 'Portfolio' },
     ],
     photo: gavinPhoto,
   },

@@ -113,12 +113,19 @@
   text-transform: uppercase;
 }
 
+/* the name is a heading (MemberCard.tsx) but looks like the other fields */
+.member__name {
+  font: inherit;
+}
+
 .field--small dd {
   font-size: var(--fs-body);
 }
 
+/* "content here" in an empty field: lighter and in italics, but still readable (5.1:1) */
 .field__placeholder {
-  opacity: 0.45;
+  color: var(--ink-muted);
+  font-style: italic;
 }
 
 /* contact links in a row: LinkedIn's logo alone, anything else a link icon + short name */

@@ -77,7 +77,8 @@ export default function MemberCard({ member }: { member: Member }) {
         </div>
         <dl className="member__info">
           <Field label="Name" variant="name">
-            {member.name}
+            {/* a heading, so screen readers can jump from one member to the next */}
+            <h3 className="member__name">{member.name}</h3>
           </Field>
           <Field label="Major">{member.major}</Field>
           <Field label="Role">{member.role}</Field>

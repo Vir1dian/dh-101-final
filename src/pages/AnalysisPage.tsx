@@ -11,8 +11,8 @@ export default function AnalysisPage() {
   return (
     <div className="page">
       <title>{pageTitle(analysisPage.title, site.title)}</title>
-      <h1 className="visually-hidden">{analysisPage.title}</h1>
-      <MarkdownCards source={analysisPage.body} cards={analysisPage.cards} />
+      {/* the intro card's heading ("Analysis") is the page's h1 */}
+      <MarkdownCards source={analysisPage.body} cards={analysisPage.cards} firstCard="h1" />
       <ol className="chapter-list" aria-label="Chapters">
         {chapters.map((chapter, index) => (
           <li key={chapter.slug}>

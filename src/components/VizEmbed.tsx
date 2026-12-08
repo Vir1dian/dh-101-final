@@ -234,7 +234,11 @@ export default function VizEmbed({ id }: { id: string }) {
           {viz.link && (
             <>
               {' · '}
-              <a href={viz.link}>{viz.kind === 'tableau' ? 'Open in Tableau Public' : 'Open the original'}</a>
+              {/* says which chart too, for screen readers listing a page's links */}
+              <a href={viz.link}>
+                {viz.kind === 'tableau' ? 'Open in Tableau Public' : 'Open the original'}
+                <span className="visually-hidden">: {viz.title}</span>
+              </a>
             </>
           )}
         </span>

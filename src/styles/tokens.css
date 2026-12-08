@@ -12,7 +12,7 @@
   --ink: #2c2c31; /* page + nav background, text on paper */
   --ink-deep: #171719; /* footer, empty portrait slots */
   --paper: #e4d5c9; /* cards, borders, text on dark */
-  --paper-muted: #a69b92; /* captions on dark */
+  --paper-muted: #a69b92; /* secondary text on the dark page (5.1:1 on ink); too dim over photos */
   --rule: #71717d; /* thin separators, captions on paper */
   --ink-muted: #55555f; /* small secondary text on paper (darker than --rule for contrast) */
   --sage: #d7e4c9; /* "What is…" card */
@@ -23,7 +23,13 @@
   --board: #393836; /* About page clipboard panel */
   --slip: #cedf8c; /* Analysis chapter slip under the nav tab */
   --watermark: rgba(0, 38, 143, 0.05);
-  --hero-overlay: rgba(0, 0, 0, 0.6);
+  /* the hero clip and chapter photos are shown at 40% brightness (the same as a 60% black veil),
+     so the light text over them reads */
+  --photo-dim: brightness(0.4);
+  /* paper at that same 40%: the hero and chapter blocks without a clip or photo (or while it
+     loads). It's also what contrast checkers (WAVE) measure their text against, as they can't
+     see the photo */
+  --paper-dim: #5b5550;
 
   /* Type */
   --font-sans: 'Archivo Narrow', 'Arial Narrow', 'Roboto Condensed', sans-serif;

@@ -8,8 +8,8 @@ export default function SourcesPage() {
   return (
     <div className="page">
       <title>{pageTitle(sourcesPage.title, site.title)}</title>
-      <h1 className="visually-hidden">{sourcesPage.title}</h1>
-      <MarkdownCards source={sourcesPage.body} cards={sourcesPage.cards} />
+      {/* the intro card's heading ("Sources") is the page's h1 */}
+      <MarkdownCards source={sourcesPage.body} cards={sourcesPage.cards} firstCard="h1" />
       <Dataset />
       <Bibliography />
     </div>

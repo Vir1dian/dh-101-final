@@ -17,3 +17,8 @@
   user-select: none;
   filter: url(#watermark-texture);
 }
+
+/* the words themselves (see Watermark.tsx) */
+.watermark > span::before {
+  content: attr(data-word);
+}
