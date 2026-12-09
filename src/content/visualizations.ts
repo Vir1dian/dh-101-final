@@ -79,9 +79,10 @@ export const visualizations: Visualization[] = [
   // Animated map (Analysis → Admissions by State). Replaces Jai's bar chart (Digital Method 5).
   // Kevin's Dec 4 version, workbook "(ANIMATED MAP)Refugee Totals by Year (2013-2024)": a filled
   // map (states shaded in six steps by that year's arrivals, one hue per administration), lower 48
-  // with Alaska and Hawaii insets, set to Automatic, opens on Biden 2023. It replaced his Dec 1
+  // with Alaska and Hawaii insets, set to Automatic, opens on Biden 2024 (republished Dec 8, 4:26 pm,
+  // with the title typo fixed). It replaced his Dec 1
   // circle map (MapRefugeeTotalsbyStateandYear2013-2024) because his Dec 8 text describes shading.
-  // Still asked of Kevin: title typo and "arrivals", start on Obama 2013, colours by administration.
+  // Still asked of Kevin: "arrivals" in the title, start on Obama 2013, colours by administration.
   // Below a ~800 px wide card (16:10 → under ~500 px tall), Tableau swaps in its phone layout.
   {
     id: 'refugee-arrivals-by-year-map',
@@ -94,13 +95,14 @@ export const visualizations: Visualization[] = [
     caption:
       'Each state is shaded by its refugee arrivals that year, in the color of the administration in office: the darker the state, the more arrivals. Most states turn lighter under Trump, are lightest in 2020–2021, and darken again by 2024. Use the year menu, the arrows or the play button to step through the years.',
     description:
-      'Animated map of the lower 48 states, with insets for Alaska and Hawaii. Each state is filled in one of six shades for that year’s refugee arrivals (under 100, 100–500, 500–750, 750–1,000, 1,000–5,000 and over 5,000), in a separate color for each administration: teal for Obama (2013–2016), red for Trump (2017–2020) and blue for Biden (2021–2024). A year menu, arrows and a play button step through the years; the map opens on 2023. Under Obama most states are mid to dark, with Texas and California the darkest. Under Trump the shades lighten; by 2020 only a few states, such as California, Texas, Washington and New York, stand out in darker red. 2021 is the lightest year, and by 2024 most states are mid-blue again, with California, Texas and New York the darkest. Texas, for example, had 7,470 arrivals in 2013 and 9,750 in 2024.',
+      'Animated map of the lower 48 states, with insets for Alaska and Hawaii. Each state is filled in one of six shades for that year’s refugee arrivals (under 100, 100–500, 500–750, 750–1,000, 1,000–5,000 and over 5,000), in a separate color for each administration: teal for Obama (2013–2016), red for Trump (2017–2020) and blue for Biden (2021–2024). A year menu, arrows and a play button step through the years; the map opens on 2024. Under Obama most states are mid to dark, with Texas and California the darkest. Under Trump the shades lighten; by 2020 only a few states, such as California, Texas, Washington and New York, stand out in darker red. 2021 is the lightest year, and by 2024 most states are mid-blue again, with California, Texas and New York the darkest. Texas, for example, had 7,470 arrivals in 2013 and 9,750 in 2024.',
     credit: 'Data: DHS Office of Homeland Security Statistics. Map: Kevin Blake, Tableau Public.',
   },
-  // Research question 2 (Analysis → Political Leaning). Kevin's chart, published Dec 3: a single
-  // worksheet, so it fills its box at any width. Its measure is "New Arrivals Per Million"; check
-  // with Kevin whether that's refugee arrivals or lawful-permanent-resident new arrivals, and update
-  // the caption and description if he switches it.
+  // Research question 2 (Analysis → Political Leaning). Kevin's chart, published Dec 3 and
+  // republished Dec 8, 3:16 pm (Massachusetts and Oklahoma replaced Illinois and Pennsylvania): a
+  // single worksheet, so it fills its box at any width. Its measure is "New Arrivals Per Million";
+  // check with Kevin whether that's refugee arrivals or lawful-permanent-resident new arrivals, and
+  // update the caption and description if he switches it.
   {
     id: 'admissions-vs-partisan-lean',
     title: 'New arrivals per million residents, Democratic- vs Republican-leaning states, 2013–2024',
@@ -109,9 +111,9 @@ export const visualizations: Visualization[] = [
     link: 'https://public.tableau.com/app/profile/kevin.blake5347/viz/Book1_17951976682050/Sheet1',
     aspectRatio: '16 / 10',
     caption:
-      'Each line is one state: blue for four Democratic-leaning states (California, Illinois, New Jersey, New York), red for four Republican-leaning states (Florida, Ohio, Pennsylvania, Texas). Every line falls sharply in 2020–2021 and recovers in 2022–2024. The Democratic-leaning states mostly sit higher, though Florida and Texas run above Illinois.',
+      'Each line is one state: blue for four Democratic-leaning states (California, Massachusetts, New Jersey, New York), red for four Republican-leaning states (Florida, Ohio, Oklahoma, Texas). Every line falls sharply in 2020–2021 and recovers in 2022–2024. The Democratic-leaning states mostly sit higher, though Florida rises above California and Massachusetts in 2022 and 2023.',
     description:
-      'Line chart of new arrivals per million residents from 2013 to 2024, one line per state, labeled at the right end. Blue lines, from highest: New York (peaking at 5,121 in 2016), New Jersey, California, Illinois. Red lines, from highest: Florida (2,495 in 2016), Texas (1,940 in 2016), Pennsylvania, Ohio. Most lines peak in 2016 or 2017, all eight drop to their lows in 2020–2021, and all rebound in 2022–2024.',
+      'Line chart of new arrivals per million residents from 2013 to 2024, one line per state, labeled at the right end (Massachusetts’s label is hidden where its line ends beside California’s and Florida’s). Blue lines: New York is highest throughout (peaking at 5,121 in 2016), then New Jersey, with California and Massachusetts close together below them. Red lines, from highest: Florida (2,495 in 2016, and its high of 3,030 in 2023), Texas (1,940 in 2016), then Ohio and Oklahoma, which stay under 1,000 every year. Each line climbs to a high in 2016 or 2017, falls to its low in 2020–2021 and rebounds in 2022–2024.',
     credit: 'Data: DHS Office of Homeland Security Statistics. Chart: Kevin Blake, Tableau Public.',
   },
 ]
