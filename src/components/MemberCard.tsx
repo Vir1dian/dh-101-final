@@ -4,7 +4,7 @@ import { LinkIcon, LinkedInIcon } from './icons'
 import Watermark from './Watermark'
 import './MemberCard.css'
 
-const PLACEHOLDER = 'content here'
+const PLACEHOLDER = ''
 
 type Contact = NonNullable<Member['contact']>[number]
 
