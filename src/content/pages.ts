@@ -19,8 +19,9 @@ import heroPoster from '../assets/hero/DH101HeroV1-poster.jpg'
 
 export const hero: HeroConfig = {
   title: 'Immigration Archive',
-  kicker: 'UCLA DH 101',
-  description: 'How U.S. refugee admissions shifted across states and administrations',
+  // Optional lines under the title (taken off Dec 8; uncomment to bring one back):
+  // kicker: 'UCLA DH 101',
+  // description: 'How U.S. refugee admissions shifted across states and administrations',
   cta: 'Explore',
   // What the clip shows, in order (screen readers get this instead of the video).
   caption:
@@ -37,10 +38,9 @@ export const homePage: PageConfig = {
   sourceDoc: '',
   body: homeBody,
   cards: {
-    'what-is-immigration-archive': {
-      tone: 'sage',
-      ruled: true,
-    },
+    // Paragraph Template 3 (no card, rules above and below) since Dec 8; it was tone: 'sage'
+    // with ruled: true. Other looks: tone: 'paper' (plain card) or 'id' (framed ID page).
+    'what-is-immigration-archive': { tone: 'open' },
     // each numbered question becomes an ID card: ID.RQ.1, ID.RQ.2…
     'research-questions': { layout: 'id-cards', idLabel: 'ID.RQ.' },
   },
@@ -54,7 +54,18 @@ export const aboutPage: PageConfig = {
     'meet-the-team': { tone: 'board', lead: true },
     'project-methodology': { tone: 'open' },
   },
+  // One page per section, listed in the light-blue slip under the About tab (Melvin's idea,
+  // Dec 8): /about, /about/methodology, /about/acknowledgements. A new card heading in about.md
+  // only shows once its slug is added to a section here.
+  sections: [
+    { slug: '', label: 'The Team', cards: ['meet-the-team'] },
+    { slug: 'methodology', label: 'Project Methodology', cards: ['project-methodology'] },
+    { slug: 'acknowledgements', label: 'Acknowledgements', cards: ['acknowledgements', 'ai-disclosure'] },
+  ],
 }
+
+/** Address of an About section: '' → /about, 'methodology' → /about/methodology. */
+export const aboutPath = (slug: string) => (slug ? `/about/${slug}` : '/about')
 
 /** On the About page, the member cards go inside this card (the clipboard). */
 export const teamCardsIn = 'meet-the-team'

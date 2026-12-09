@@ -16,6 +16,3 @@ Although the State Immigration Data provides us with a lot of useful information
 
 In this dataset, the OHSS uses state and year as the main units of data, with the content being legal events related to immigration. This means that people only appear in the dataset when the government grants them a legal status during that year in a specific state, i.e., a migrant. This also means that people are defined by their legal status, and they don't have a say in how they are categorized. The dataset does not account for people who did not obtain legal status for that year, which puts denials and pending applications out of the picture. It only accounts for where the migrant first got filed. The dataset does not cover movements between states after that. The countries where the migrants are from are also not covered in this dataset. The use of rankings also frames immigration almost as a competition between states and territories. Another significant gap is the exclusion of undocumented immigrants by definition.
 
-## Processing
-
-*Placeholder: how we cleaned and restructured the data, with a link to the cleaned dataset file and its documentation.*

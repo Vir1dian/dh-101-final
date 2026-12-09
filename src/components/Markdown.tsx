@@ -73,10 +73,12 @@ type CardsProps = {
    * page's header right above already shows those words (a chapter page), so the card goes without.
    */
   firstCard?: 'h1' | 'untitled'
+  /** Show only these cards (heading slugs), e.g. one tab's worth. Default: every card. */
+  only?: string[]
 }
 
 /** Render a Markdown page as a stack of paper cards, one per top-level heading. */
-export function MarkdownCards({ source, cards = {}, after = {}, inside = {}, firstCard }: CardsProps) {
+export function MarkdownCards({ source, cards = {}, after = {}, inside = {}, firstCard, only }: CardsProps) {
   const sections = toSections(source)
   const ids = new Set(sections.map((s) => s.id))
   const extras = { ...inside, ...after }
@@ -95,29 +97,31 @@ export function MarkdownCards({ source, cards = {}, after = {}, inside = {}, fir
 
   return (
     <>
-      {sections.map((section, index) => (
-        <Fragment key={section.id}>
-          {cards[section.id]?.layout === 'id-cards' ? (
-            <IdCards section={section} options={cards[section.id]} />
-          ) : (
-            <PaperCard
-              id={section.id}
-              title={index === 0 && firstCard === 'untitled' ? undefined : section.title}
-              titleId={section.titleId}
-              headingLevel={index === 0 && firstCard === 'h1' ? 1 : 2}
-              extra={inside[section.id]}
-              {...cards[section.id]}
-            >
-              <MarkdownNodes nodes={section.nodes} />
-            </PaperCard>
-          )}
-          {after[section.id]}
-        </Fragment>
-      ))}
-      {/* anything meant to follow a heading that no longer exists still shows up, at the end */}
-      {orphans.map((key) => (
-        <Fragment key={`extra-${key}`}>{extras[key]}</Fragment>
-      ))}
+      {sections.map((section, index) => {
+        if (only && !only.includes(section.id)) return null
+        return (
+          <Fragment key={section.id}>
+            {cards[section.id]?.layout === 'id-cards' ? (
+              <IdCards section={section} options={cards[section.id]} />
+            ) : (
+              <PaperCard
+                id={section.id}
+                title={index === 0 && firstCard === 'untitled' ? undefined : section.title}
+                titleId={section.titleId}
+                headingLevel={index === 0 && firstCard === 'h1' ? 1 : 2}
+                extra={inside[section.id]}
+                {...cards[section.id]}
+              >
+                <MarkdownNodes nodes={section.nodes} />
+              </PaperCard>
+            )}
+            {after[section.id]}
+          </Fragment>
+        )
+      })}
+      {/* anything meant to follow a heading that no longer exists still shows up, at the end
+          (with `only`, it's left out: the dev warning above names it) */}
+      {!only && orphans.map((key) => <Fragment key={`extra-${key}`}>{extras[key]}</Fragment>)}
     </>
   )
 }

@@ -47,6 +47,18 @@ export type PageConfig = {
    * "Research Questions" → 'research-questions'. Cards not listed here use the defaults.
    */
   cards?: Record<string, CardOptions>
+  /** Split the cards into sections with their own pages (About). Without sections, every card shows. */
+  sections?: PageSection[]
+}
+
+/** One section of a page (About): its own page, listed in the slip under the page's nav tab. */
+export type PageSection = {
+  /** Address after the page's own: 'methodology' → /about/methodology. '' is the page itself. */
+  slug: string
+  /** Its name in the slip and in the links at the top of the page. */
+  label: string
+  /** The cards it shows, by heading slug, e.g. 'meet-the-team'. */
+  cards: string[]
 }
 
 export type Chapter = PageConfig & {
@@ -77,8 +89,10 @@ export type ChapterImage = {
 
 export type HeroConfig = {
   title: string
-  kicker: string
-  description: string
+  /** Small line under the title, e.g. the course. Leave out for none. */
+  kicker?: string
+  /** One-line summary under the title. Leave out for none. */
+  description?: string
   cta: string
   /** Line in the bottom-right corner, e.g. what the background clip shows. */
   caption?: string

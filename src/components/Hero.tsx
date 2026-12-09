@@ -64,8 +64,8 @@ export default function Hero({ hero }: { hero: HeroConfig }) {
 
         <div className="hero__content">
           <h1 className="hero__title">{hero.title}</h1>
-          <p className="hero__kicker">{hero.kicker}</p>
-          <p className="hero__description">{hero.description}</p>
+          {hero.kicker && <p className="hero__kicker">{hero.kicker}</p>}
+          {hero.description && <p className="hero__description">{hero.description}</p>}
           <button type="button" className="hero__explore" onClick={explore}>
             {hero.cta}
           </button>

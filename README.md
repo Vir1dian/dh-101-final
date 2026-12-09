@@ -45,6 +45,8 @@ Don't edit the prose in the `.md` files directly until the lock, or the site and
 
 **Styling a card:** in `pages.ts`, add the heading as a slug under `cards`: "Research Questions" becomes `'research-questions'`. The options are `tone` (`'paper'`, `'sage'`, `'sky'`, `'id'`, `'open'`, `'board'`; see the Figma paragraph templates), `ruled`, `numerals`, `lead`, `figure` and `decoration`, plus `layout: 'id-cards'`, which turns each item of the section's list into an ID card like the Home research questions (see `src/content/types.ts`). If a heading gets renamed in the Doc, the browser console says which card setting no longer matches anything.
 
+**About sections:** the About page is split into sections with their own pages: The Team (`/about`), Project Methodology (`/about/methodology`) and Acknowledgements (`/about/acknowledgements`). Like the chapters under Analysis, they're listed in a slip under the About tab (light blue instead of the chapter slip's yellow-green), and in a row of links at the top of each About page, which is what phones get (the slips stay hidden on narrow screens). They're set in `aboutPage.sections` in `pages.ts`, each with the slugs of the cards it shows, so a new heading in `about.md` only appears once its slug is added to a section.
+
 ## Charts, maps and other embeds
 
 1. Add an entry to `src/content/visualizations.ts` with an `id`, `title`, `caption`, `description` (screen-reader text) and `credit`. The build fails if any of these are missing.
@@ -79,7 +81,7 @@ Don't edit the prose in the `.md` files directly until the lock, or the site and
 The Home hero can play a looping clip behind the title, darkened so the text stays readable (40% brightness, plus a shade along the bottom under the caption).
 
 1. Put the clip and a still frame from it in `src/assets/hero/` (the current ones are `DH101HeroV1.mp4` and `DH101HeroV1-poster.jpg`). Use the clip's first frame, so nothing jumps when it starts playing.
-2. In `src/content/pages.ts`, point the two `import` lines at them and update the `credit`.
+2. In `src/content/pages.ts`, point the two `import` lines at them and update the `credit`. (The `kicker` and `description` lines under the title are optional; both are switched off there since Dec 8.)
 3. Use `caption` to say what the clip shows; the video itself is hidden from screen readers.
 
 Keep the file small, since every visit to the Home page loads it: MP4, no audio, 5–15 seconds that loop cleanly, 1280×720 or 1920×1080, ideally a few MB. With [ffmpeg](https://ffmpeg.org):

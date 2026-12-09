@@ -3,13 +3,24 @@ import type { FocusEvent, PointerEvent } from 'react'
 import { Link, NavLink } from 'react-router'
 import tabEdgeActive from '../assets/nav/tab-edge-active.svg'
 import tabEdge from '../assets/nav/tab-edge.svg'
+import { aboutPage, aboutPath } from '../content/pages'
 import { site } from '../content/site'
+import { roman } from '../lib/roman'
 import ChapterMenu from './ChapterMenu'
+import SlipMenu from './SlipMenu'
 import './NavBar.css'
 
-/** The tab with the chapter slip under it. */
-const MENU_TAB = '/analysis'
-const MENU_ID = 'chapter-menu'
+/** The ids of the slips under the Analysis and About tabs. */
+const CHAPTER_MENU_ID = 'chapter-menu'
+const ABOUT_MENU_ID = 'about-menu'
+
+// About's sections, from `sections` in content/pages.ts: i The Team, ii Project Methodology…
+const aboutItems = (aboutPage.sections ?? []).map((section, index) => ({
+  to: aboutPath(section.slug),
+  end: true,
+  mark: roman(index + 1),
+  title: section.label,
+}))
 
 /**
  * When the slip under a tab is out: it opens on mouse hover or keyboard focus,
@@ -31,7 +42,7 @@ function useSlipMenu() {
 
   const show = () => {
     window.clearTimeout(closeTimer.current)
-    // on narrow screens the tabs scroll sideways and the slip stays hidden (see ChapterMenu.css)
+    // on narrow screens the tabs scroll sideways and the slips stay hidden (see ChapterMenu.css)
     if (window.matchMedia('(min-width: 761px)').matches) setOpen(true)
   }
 
@@ -91,10 +102,14 @@ function useSlipMenu() {
   return { open, close, itemProps }
 }
 
-/** Title + folder-tab navigation (Figma "NavBar" / "NavTab"), with the chapter slip under Analysis. */
+/**
+ * Title + folder-tab navigation (Figma "NavBar" / "NavTab"), with the chapter slip under Analysis
+ * and the section slip under About.
+ */
 export default function NavBar() {
   const count = site.nav.length
-  const menu = useSlipMenu()
+  const chapterMenu = useSlipMenu()
+  const aboutMenu = useSlipMenu()
 
   return (
     <nav className="navbar" aria-label="Main">
@@ -104,16 +119,21 @@ export default function NavBar() {
         </Link>
         <ul className="navbar__tabs">
           {site.nav.map((item, index) => {
-            const hasMenu = item.to === MENU_TAB
+            const menu =
+              item.to === '/analysis'
+                ? { ...chapterMenu, id: CHAPTER_MENU_ID }
+                : item.to === '/about' && aboutItems.length > 0
+                  ? { ...aboutMenu, id: ABOUT_MENU_ID }
+                  : undefined
             return (
               // earlier tabs sit on top of later ones, like a stack of folders
-              <li key={item.to} style={{ zIndex: count - index }} {...(hasMenu ? menu.itemProps : {})}>
+              <li key={item.to} style={{ zIndex: count - index }} {...(menu ? menu.itemProps : {})}>
                 <NavLink
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) => (isActive ? 'tab tab--active' : 'tab')}
-                  aria-expanded={hasMenu ? menu.open : undefined}
-                  aria-controls={hasMenu ? MENU_ID : undefined}
+                  aria-expanded={menu ? menu.open : undefined}
+                  aria-controls={menu ? menu.id : undefined}
                 >
                   {({ isActive }) => (
                     <>
@@ -123,7 +143,19 @@ export default function NavBar() {
                     </>
                   )}
                 </NavLink>
-                {hasMenu && <ChapterMenu id={MENU_ID} open={menu.open} onPick={menu.close} />}
+                {item.to === '/analysis' && (
+                  <ChapterMenu id={CHAPTER_MENU_ID} open={chapterMenu.open} onPick={chapterMenu.close} />
+                )}
+                {item.to === '/about' && aboutItems.length > 0 && (
+                  <SlipMenu
+                    id={ABOUT_MENU_ID}
+                    tone="blue"
+                    label="About sections"
+                    items={aboutItems}
+                    open={aboutMenu.open}
+                    onPick={aboutMenu.close}
+                  />
+                )}
               </li>
             )
           })}

@@ -24,7 +24,7 @@
 }
 
 /*
- * Two columns: the title, kicker, description and Explore on the left; the tabs
+ * Two columns: the title (+ optional kicker and description) and Explore on the left; the tabs
  * down the right, with the caption and then the pause button at the bottom
  * right. The text block spans the whole card and the caption and button span
  * both columns, so the card is as tall as the taller of the two sides, never
@@ -177,16 +177,18 @@
   margin: var(--hero-tab-gap) calc(var(--hero-edge) + var(--hero-text-pad)) var(--hero-tab-gap)
     var(--hero-edge);
   color: var(--paper);
-  font-size: clamp(1rem, calc(var(--hero-u) * 2.0833), 2.5rem); /* 40 */
+  /* body-text size (24 at 1920; Figma's 40 until Dec 8) */
+  font-size: clamp(1rem, calc(var(--hero-u) * 1.25), 1.5rem);
   line-height: var(--lh-normal);
   text-align: right;
   text-wrap: balance;
 }
 
+/* 18 at 1920, as before the caption was made smaller */
 .hero__credit {
   display: block;
   margin-top: 0.4em;
-  font-size: max(0.875rem, 0.45em);
+  font-size: max(0.875rem, 0.75em);
 }
 
 /* play/pause, the very bottom-right corner; its box lines up with the tab boxes */

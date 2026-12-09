@@ -16,7 +16,7 @@ export const team: Member[] = [
     major: 'Statistics and Data Science',
     role: 'Project Manager',
     details:
-      'Hi! My name is Melvin, a third year Statistics and Data Science major. As the project manager, I ensured that communication among team members was efficient, and kept track of all project documentation.',
+      "Hi! My name is Melvin, a third year Statistics and Data Science major. As the project manager, I ensured that communication among team members was efficient and kept track of all project documentation. I also contributed to the website's development by providing design suggestions to improve its visual appeal and working with the team to embed data visualizations.",
     contact: [
       { href: 'https://www.linkedin.com/in/melvin-tam0/' },
       { href: 'https://github.com/Melvin-Tam', label: 'GitHub' },

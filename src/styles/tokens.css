@@ -22,6 +22,7 @@
   --id-slate: #6b6b8b; /* ID label strip + dashed frame */
   --board: #393836; /* About page clipboard panel */
   --slip: #cedf8c; /* Analysis chapter slip under the nav tab */
+  --slip-blue: #b4d6f0; /* About page tabs: the same slips in light blue */
   --watermark: rgba(0, 38, 143, 0.05);
   /* the hero clip and chapter photos are shown at 40% brightness (the same as a 60% black veil),
      so the light text over them reads */

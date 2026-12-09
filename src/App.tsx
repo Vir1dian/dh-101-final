@@ -17,6 +17,7 @@ export default function App() {
         <Route path="analysis" element={<AnalysisPage />} />
         <Route path="analysis/:slug" element={<ChapterPage />} />
         <Route path="about" element={<AboutPage />} />
+        <Route path="about/:section" element={<AboutPage />} />
         <Route path="data" element={<DataPage />} />
         <Route path="sources" element={<SourcesPage />} />
         <Route path="*" element={<NotFoundPage />} />

@@ -1,5 +1,6 @@
 /*
- * Chapter slip under the Analysis tab (Figma "Analysis Navigation").
+ * Chapter slip under the Analysis tab (Figma "Analysis Navigation"), and since Dec 8 the same
+ * slip in light blue under the About tab (`chapter-menu--blue`). Used by SlipMenu.tsx.
  *
  * The slip always exists, pushed up out of sight; opening slides it down.
  * The outer box is a window that starts at the nav bar's bottom edge and cuts
@@ -8,6 +9,7 @@
  * scales with it; the comments give the Figma pixel values.
  */
 .chapter-menu {
+  --slip-bg: var(--slip);
   position: absolute;
   top: calc(100% + 2px); /* below the nav bar's 2px bottom line */
   left: calc(var(--tab-edge-w) * 0.39); /* 19.5px: hangs where the Analysis tab's edge flares out */
@@ -44,7 +46,7 @@
   width: max-content;
   /* 8px all round, plus the 40px trapezoid under the bottom padding */
   padding: 0.3333em 0.3333em calc(0.3333em + 1.6667em);
-  background: var(--slip);
+  background: var(--slip-bg);
   /* the bottom 40px narrows by 24px on each side; it stretches with the slip's width */
   clip-path: polygon(
     0 0,
@@ -103,7 +105,7 @@
 .chapter-menu__link:hover > span,
 .chapter-menu__link:focus-visible > span {
   background: var(--ink);
-  color: var(--slip);
+  color: var(--slip-bg);
 }
 
 .chapter-menu__link:focus-visible {
@@ -130,6 +132,11 @@
   width: 277.19%;
   max-width: none;
   height: 121.41%;
+}
+
+/* the About tab's slip */
+.chapter-menu--blue {
+  --slip-bg: var(--slip-blue);
 }
 
 @media (prefers-reduced-motion: reduce) {

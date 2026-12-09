@@ -61,19 +61,22 @@ export const visualizations: Visualization[] = [
       'Line chart of yearly refugee admissions (orange) and asylum grants (blue), FY2013–2024, with shaded bands for the Obama, Trump and Biden administrations and a note marking the 2020 COVID-19 shutdowns. The refugee line falls sharply after 2016 while the asylee line rises until 2019; both drop to their lows in 2021 and climb to their highs in 2024.',
     credit: 'Data: DHS Office of Homeland Security Statistics. Chart: Jai Binning, Tableau Public.',
   },
-  // Digital Method 4 (Analysis → Administrations and COVID-19)
+  // Digital Method 4 (Analysis → Administrations and COVID-19). Melvin's fixed workbook
+  // "AsylumCasesStackedBar" (the "FIXED:" link in his Doc tab; teal/purple, 2013–2022, last published
+  // Dec 6), since Dec 8. It replaced the Nov 19 workbook "AsylumCasesStackedBarChart". Values in the
+  // caption and description read off the chart (defensive: ~18,800 in 2019, ~22,200 in 2022).
   {
     id: 'affirmative-vs-defensive-asylum',
     title: 'Affirmative and defensive asylum grants by year',
     kind: 'tableau',
     embedUrl:
-      'https://public.tableau.com/views/AsylumCasesStackedBarChart/AsluymCasesStackedBar?:showVizHome=no&:embed=true',
-    link: 'https://public.tableau.com/app/profile/melvin.tam1944/viz/AsylumCasesStackedBarChart/AsluymCasesStackedBar',
+      'https://public.tableau.com/views/AsylumCasesStackedBar/AsluymCasesStackedBar?:showVizHome=no&:embed=true',
+    link: 'https://public.tableau.com/app/profile/melvin.tam1944/viz/AsylumCasesStackedBar/AsluymCasesStackedBar',
     aspectRatio: '16 / 10',
     caption:
-      'Both kinds of asylum grants climbed after 2017 and peaked in 2019, with defensive grants growing faster than before.',
+      'Asylum grants climbed after 2017 and peaked in 2019. After a low in 2021, defensive grants reached their highest in 2022, the one year they outnumber affirmative grants.',
     description:
-      'Stacked bar chart with one bar per year, split into affirmative and defensive asylum grants. Totals stay fairly steady from 2013 to 2016, then rise after 2017 to a peak in 2019. A slider lets you choose which years to show.',
+      'Stacked bar chart of asylum grants per year, 2013–2022, each bar split into affirmative (teal) and defensive (purple) grants. Totals stay fairly steady from 2013 to 2016, between about 20,000 and 26,000, then rise after 2017 to a peak of about 45,000 in 2019. They fall to about 16,000 in 2021 and climb to about 35,000 in 2022, when defensive grants are higher than in any other year and outnumber affirmative ones. A slider lets you choose which years to show.',
     credit: 'Data: DHS Office of Homeland Security Statistics. Chart: Melvin Tam, Tableau Public.',
   },
   // Animated map (Analysis → Admissions by State). Replaces Jai's bar chart (Digital Method 5).

@@ -1,45 +1,26 @@
-import { NavLink } from 'react-router'
-import thumbWatermark from '../assets/nav/thumbwatermark.png'
 import { chapters } from '../content/analysis'
 import { roman } from '../lib/roman'
-import './ChapterMenu.css'
+import SlipMenu from './SlipMenu'
 
 /**
- * The paper slip of chapter links under the Analysis tab (Figma "Analysis
- * Navigation"). It's always on the page, tucked out of sight behind the nav
- * bar, and slides down when `open`. The list comes from content/analysis.ts,
- * and the slip grows to fit the longest title.
+ * The paper slip of chapter links under the Analysis tab (Figma "Analysis Navigation"). The list
+ * comes from content/analysis.ts, so a new chapter shows up here, numeral and all.
  */
 export default function ChapterMenu({ id, open, onPick }: { id: string; open: boolean; onPick: () => void }) {
   return (
-    <div className={open ? 'chapter-menu chapter-menu--open' : 'chapter-menu'}>
-      <div className="chapter-menu__drop">
-        <div className="chapter-menu__slip" id={id}>
-          <ul className="chapter-menu__list" aria-label="Analysis chapters">
-            <li>
-              <NavLink to="/analysis" end className="chapter-menu__link" onClick={onPick}>
-                <span className="chapter-menu__num" aria-hidden="true">
-                  &gt;
-                </span>
-                <span className="chapter-menu__title">Chapters</span>
-              </NavLink>
-            </li>
-            {chapters.map((chapter, index) => (
-              <li key={chapter.slug}>
-                <NavLink to={`/analysis/${chapter.slug}`} className="chapter-menu__link" onClick={onPick}>
-                  <span className="chapter-menu__num" aria-hidden="true">
-                    {roman(index + 1)}
-                  </span>
-                  <span className="chapter-menu__title">{chapter.title}</span>
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-          <span className="chapter-menu__watermark" aria-hidden="true">
-            <img src={thumbWatermark} alt="" />
-          </span>
-        </div>
-      </div>
-    </div>
+    <SlipMenu
+      id={id}
+      open={open}
+      onPick={onPick}
+      label="Analysis chapters"
+      items={[
+        { to: '/analysis', end: true, mark: '>', title: 'Chapters' },
+        ...chapters.map((chapter, index) => ({
+          to: `/analysis/${chapter.slug}`,
+          mark: roman(index + 1),
+          title: chapter.title,
+        })),
+      ]}
+    />
   )
 }
