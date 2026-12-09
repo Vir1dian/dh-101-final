@@ -9,6 +9,7 @@ import melvinPhoto from '../assets/team/melvin.jpg'
 import gavinPhoto from '../assets/team/gavin.jpg'
 import jaiPhoto from '../assets/team/jai.jpg'
 import francescaPhoto from '../assets/team/francesca.jpg'
+import nicolePhoto from '../assets/team/nicole.png'
 
 export const team: Member[] = [
   {
@@ -37,18 +38,24 @@ export const team: Member[] = [
   },
   {
     name: 'Nicole Pang',
+    major: 'Sociology',
     role: 'Editor',
+    details: 'Hi friends! My name is Nicole, I am a 3rd Sociology major, hoping to minor in Digital Humanities. As the Editor, I was responsible for reviewing and revising our project\'s written content and data to ensure clarity, accuracy, and consistency. I corrected grammatical, spelling, and punctuation errors, improved sentence structure, and added important information when necessary. I also ensured that our arguments aligned with our research questions and data visualizations. Additionally, I helped maintain a consistent academic tone and reviewed the overall organization of the project to make it more cohesive, professional, and appealing to the audience.',
+    contact: [],
+    photo: nicolePhoto,
   },
   {
     name: 'Kevin Blake',
+    major: 'Statistics and Data Science',
     role: 'Data Specialist',
+    contact: [{ href: 'https://www.linkedin.com/in/kevinnblake' }],
   },
   {
     name: 'Jai Binning',
     major: 'Cognitive Science',
     role: 'Data Visualization Specialist',
     details:
-      'Hello, I’m Jai, a fourth year Cognitive Science major with strong interest in UX/UI. As the Data Visualization Specialist, I oversaw the project’s data visualizations. I ensured that the data was in the right format. Also fine tuned data visualizations and added them to the site.',
+      'Hello, I\'m Jai, a fourth year Cognitive Science major with strong interest in UX/UI. As the Data Visualization Specialist, I oversaw the project\'s data visualizations. I ensured that the data was in the right format. Also fine tuned data visualizations and added them to the site.',
     contact: [{ href: 'https://www.linkedin.com/in/jaibinning' }],
     photo: jaiPhoto,
   },
