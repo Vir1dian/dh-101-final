@@ -10,6 +10,7 @@ import gavinPhoto from '../assets/team/gavin.jpg'
 import jaiPhoto from '../assets/team/jai.jpg'
 import francescaPhoto from '../assets/team/francesca.jpg'
 import nicolePhoto from '../assets/team/nicole.png'
+import kevinPhoto from '../assets/team/kevin.jpg'
 
 export const team: Member[] = [
   {
@@ -48,7 +49,10 @@ export const team: Member[] = [
     name: 'Kevin Blake',
     major: 'Statistics and Data Science',
     role: 'Data Specialist',
+    details:
+      'I was responsible for cleaning and preparing our data set for analysis. I also assisted in the creation and polishing of our data visualizations.',
     contact: [{ href: 'https://www.linkedin.com/in/kevinnblake' }],
+    photo: kevinPhoto,
   },
   {
     name: 'Jai Binning',
